@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Workbench from './components/Workbench'
 import { CONTROL_PLANE, DATA_PLANE, GLOSSARY, KEY_EXCHANGE, SESSION, SPEC_META, type SpecItem } from './data/spec'
 
@@ -36,32 +36,32 @@ function TopologyFigure() {
         <title id="fig-title">Dausos control and data plane topology (illustrative)</title>
         <desc id="fig-desc">Client and server connected by a TLS 1.3 control plane for session setup and a UDP data plane carrying sealed IPv4 packets.</desc>
         <defs>
-          <marker id="ah1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0e6b66" /></marker>
-          <marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#b07d2b" /></marker>
+          <marker id="ah1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" style={{ fill: 'var(--accent)' }} /></marker>
+          <marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" style={{ fill: 'var(--amber)' }} /></marker>
         </defs>
-        <rect x="24" y="34" width="170" height="182" fill="#fbf9f4" stroke="#8a8474" />
-        <text x="42" y="66" fontSize="17" fontFamily="'DM Serif Display', Georgia, serif" fill="#191c1f">Client</text>
-        <text x="42" y="84" fontSize="9" fontFamily="'IBM Plex Mono', monospace" fill="#68717a">DAUSOS-CLIENT</text>
-        <rect x="42" y="102" width="134" height="34" fill="none" stroke="#d4ccb8" />
-        <text x="54" y="123" fontSize="10" fontFamily="'IBM Plex Mono', monospace" fill="#0e6b66">X25519+ML-KEM</text>
-        <rect x="42" y="148" width="134" height="34" fill="none" stroke="#d4ccb8" />
-        <text x="54" y="169" fontSize="10" fontFamily="'IBM Plex Mono', monospace" fill="#3e454d">TUNNEL /31</text>
-        <rect x="446" y="34" width="170" height="182" fill="#fbf9f4" stroke="#8a8474" />
-        <text x="464" y="66" fontSize="17" fontFamily="'DM Serif Display', Georgia, serif" fill="#191c1f">Server</text>
-        <text x="464" y="84" fontSize="9" fontFamily="'IBM Plex Mono', monospace" fill="#68717a">DAUSOS-SERVER</text>
-        <rect x="464" y="102" width="134" height="34" fill="none" stroke="#d4ccb8" />
-        <text x="476" y="123" fontSize="10" fontFamily="'IBM Plex Mono', monospace" fill="#0e6b66">ML-DSA-87 CHAIN</text>
-        <rect x="464" y="148" width="134" height="34" fill="none" stroke="#d4ccb8" />
-        <text x="476" y="169" fontSize="10" fontFamily="'IBM Plex Mono', monospace" fill="#3e454d">PORTS / SESSIONS</text>
-        <line x1="194" y1="88" x2="446" y2="88" stroke="#0e6b66" strokeWidth="1.4" markerEnd="url(#ah1)" />
-        <line x1="446" y1="108" x2="194" y2="108" stroke="#0e6b66" strokeWidth="1.4" markerEnd="url(#ah1)" />
-        <text x="276" y="76" fontSize="11" fontFamily="'IBM Plex Mono', monospace" fill="#0e6b66">TLS 1.3 CONTROL</text>
-        <text x="256" y="101" fontSize="9" fontFamily="'IBM Plex Mono', monospace" fill="#68717a">/connect /rekey /disconnect /check</text>
-        <line x1="194" y1="168" x2="446" y2="168" stroke="#b07d2b" strokeWidth="1.6" markerEnd="url(#ah2)" />
-        <line x1="446" y1="188" x2="194" y2="188" stroke="#b07d2b" strokeWidth="1.6" markerEnd="url(#ah2)" />
-        <text x="288" y="158" fontSize="11" fontFamily="'IBM Plex Mono', monospace" fill="#8a5f1d">UDP DATA PLANE</text>
-        <text x="272" y="181" fontSize="9" fontFamily="'IBM Plex Mono', monospace" fill="#68717a">AEAD-SEALED IPV4 · NONCE+COUNTER</text>
-        <text x="196" y="238" fontSize="9" fontFamily="'IBM Plex Mono', monospace" fill="#68717a">SIMPLIFIED TOPOLOGY — NORMATIVE DETAIL IN SPECIFICATION.MD</text>
+        <rect x="24" y="34" width="170" height="182" style={{ fill: 'var(--surface)', stroke: 'var(--faint)' }} />
+        <text x="42" y="66" fontSize="17" fontFamily="'DM Serif Display', Georgia, serif" style={{ fill: 'var(--ink)' }}>Client</text>
+        <text x="42" y="84" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>DAUSOS-CLIENT</text>
+        <rect x="42" y="102" width="134" height="34" fill="none" style={{ stroke: 'var(--line-strong)' }} />
+        <text x="54" y="123" fontSize="10" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--accent)' }}>X25519+ML-KEM</text>
+        <rect x="42" y="148" width="134" height="34" fill="none" style={{ stroke: 'var(--line-strong)' }} />
+        <text x="54" y="169" fontSize="10" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--ink-2)' }}>TUNNEL /31</text>
+        <rect x="446" y="34" width="170" height="182" style={{ fill: 'var(--surface)', stroke: 'var(--faint)' }} />
+        <text x="464" y="66" fontSize="17" fontFamily="'DM Serif Display', Georgia, serif" style={{ fill: 'var(--ink)' }}>Server</text>
+        <text x="464" y="84" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>DAUSOS-SERVER</text>
+        <rect x="464" y="102" width="134" height="34" fill="none" style={{ stroke: 'var(--line-strong)' }} />
+        <text x="476" y="123" fontSize="10" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--accent)' }}>ML-DSA-87 CHAIN</text>
+        <rect x="464" y="148" width="134" height="34" fill="none" style={{ stroke: 'var(--line-strong)' }} />
+        <text x="476" y="169" fontSize="10" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--ink-2)' }}>PORTS / SESSIONS</text>
+        <line x1="194" y1="88" x2="446" y2="88" style={{ stroke: 'var(--accent)' }} strokeWidth="1.4" markerEnd="url(#ah1)" />
+        <line x1="446" y1="108" x2="194" y2="108" style={{ stroke: 'var(--accent)' }} strokeWidth="1.4" markerEnd="url(#ah1)" />
+        <text x="276" y="76" fontSize="11" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--accent)' }}>TLS 1.3 CONTROL</text>
+        <text x="256" y="101" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>/connect /rekey /disconnect /check</text>
+        <line x1="194" y1="168" x2="446" y2="168" style={{ stroke: 'var(--amber)' }} strokeWidth="1.6" markerEnd="url(#ah2)" />
+        <line x1="446" y1="188" x2="194" y2="188" style={{ stroke: 'var(--amber)' }} strokeWidth="1.6" markerEnd="url(#ah2)" />
+        <text x="288" y="158" fontSize="11" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--amber)' }}>UDP DATA PLANE</text>
+        <text x="272" y="181" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>AEAD-SEALED IPV4 · NONCE+COUNTER</text>
+        <text x="196" y="238" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>SIMPLIFIED TOPOLOGY — NORMATIVE DETAIL IN SPECIFICATION.MD</text>
       </svg>
       <figcaption className="fig-caption"><span>CONTROL / DATA SPLIT</span><span className="fig-dim">ILLUSTRATIVE — NOT LIVE STATE</span></figcaption>
     </figure>
@@ -85,8 +85,29 @@ function SpecGroup({ heading, source, items }: { heading: string; source: string
   )
 }
 
+type Theme = 'light' | 'dark'
+
+function initialTheme(): Theme {
+  if (typeof document !== 'undefined') {
+    const t = document.documentElement.dataset.theme
+    if (t === 'dark' || t === 'light') return t
+  }
+  try {
+    const saved = localStorage.getItem('dausos-theme')
+    if (saved === 'dark' || saved === 'light') return saved
+  } catch { /* storage unavailable */ }
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [theme, setTheme] = useState<Theme>(initialTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    try { localStorage.setItem('dausos-theme', theme) } catch { /* storage unavailable */ }
+  }, [theme])
   const [query, setQuery] = useState('')
   const q = query.trim()
   const fC = useMemo(() => filterItems(CONTROL_PLANE, q), [q])
@@ -113,6 +134,15 @@ export default function App() {
           </button>
           <nav id="main-nav" className={`main-nav ${menuOpen ? 'open' : ''}`} aria-label="Primary" onClick={() => setMenuOpen(false)}>
             {NAV.map((n) => <a key={n.n} href={n.href}><span className="nav-num">{n.n}</span>{n.label}</a>)}
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-pressed={theme === 'dark'}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            >
+              {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+            </button>
             <a className="nav-cta" href={SPEC_META.repo} target="_blank" rel="noreferrer">Source spec ↗</a>
           </nav>
         </div>

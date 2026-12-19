@@ -24,6 +24,19 @@ describe('DAUSOS Engineering Observatory', () => {
     expect(screen.getAllByText(/^[0-9a-f]{64}$/).length).toBeGreaterThan(0)
   })
 
+  it('theme toggle switches dark mode and persists choice', async () => {
+    render(<App />)
+    const btn = screen.getByRole('button', { name: /switch to (dark|light) mode/i })
+    const before = document.documentElement.dataset.theme
+    fireEvent.click(btn)
+    const after = document.documentElement.dataset.theme
+    expect(after).toBe(before === 'dark' ? 'light' : 'dark')
+    // Persistence is best-effort (guarded in app code); assert only where storage exists (jsdom may lack it).
+    if (typeof window.localStorage?.getItem === 'function') {
+      expect(window.localStorage.getItem('dausos-theme')).toBe(after)
+    }
+  })
+
   it('test bench runs and reports passes', async () => {
     render(<App />)
     fireEvent.click(screen.getByRole('tab', { name: /test bench/i }))
