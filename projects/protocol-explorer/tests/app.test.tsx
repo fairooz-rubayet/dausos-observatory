@@ -1,19 +1,33 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import App from '../src/App'
 
-describe('Protocol Explorer', () => {
-  it('renders the main heading and key sections', () => {
+describe('DAUSOS Engineering Observatory', () => {
+  it('renders editorial hero and numbered sections', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: /protocol explorer/i })).toBeInTheDocument()
-    expect(screen.getByText(/spec-sourced, interactive reference/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /control plane/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /glossary/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /dausos, documented/i })).toBeInTheDocument()
+    expect(screen.getByText(/an engineering observatory for the dausos vpn protocol/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /the specification,/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /don.t just read it\./i })).toBeInTheDocument()
   })
 
   it('shows spec-sourced facts', () => {
     render(<App />)
     expect(screen.getAllByText(/X25519 \+ ML-KEM-1024/i).length).toBeGreaterThan(0)
-    expect(screen.getAllByText(/AEGIS-256X2 \/ ChaCha20-Poly1305 \/ AES-256-GCM/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/AEGIS-256X2/i).length).toBeGreaterThan(0)
+  })
+
+  it('workbench computes the key schedule from test inputs', async () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /run key schedule/i }))
+    expect(await screen.findByText(/confirmation_tag \(§4\.5\)/)).toBeInTheDocument()
+    expect(screen.getAllByText(/^[0-9a-f]{64}$/).length).toBeGreaterThan(0)
+  })
+
+  it('test bench runs and reports passes', async () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('tab', { name: /test bench/i }))
+    fireEvent.click(screen.getByRole('button', { name: /run test bench/i }))
+    expect(await screen.findByText(/12 \/ 12 passed/)).toBeInTheDocument()
   })
 })
