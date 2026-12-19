@@ -1,7 +1,9 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.core.config import settings
 from pathlib import Path
-import shutil, json, datetime
+import shutil
+import json
+import datetime
 
 router = APIRouter()
 
@@ -27,15 +29,18 @@ def _analyze_pcap(path: Path):
                 total += 1
                 size_sum += len(pkt)
                 if pkt.haslayer(UDP):
-                    udp += 1; proto['UDP'] = proto.get('UDP',0)+1
+                    udp += 1
+                    proto['UDP'] = proto.get('UDP',0)+1
                 elif pkt.haslayer(TCP):
-                    tcp += 1; proto['TCP'] = proto.get('TCP',0)+1
+                    tcp += 1
+                    proto['TCP'] = proto.get('TCP',0)+1
                 elif pkt.haslayer(IP):
                     proto['IP-other'] = proto.get('IP-other',0)+1
                 elif pkt.haslayer(IPv6):
                     proto['IPv6'] = proto.get('IPv6',0)+1
                 else:
-                    other += 1; proto['other'] = proto.get('other',0)+1
+                    other += 1
+                    proto['other'] = proto.get('other',0)+1
         result.update({
             "packets_total": total,
             "udp_packets": udp,

@@ -1,8 +1,10 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import Any, Dict
 from pathlib import Path
-import json, datetime, csv, io
+import json
+import datetime
+import csv
 from app.core.config import settings
 
 router = APIRouter()

@@ -120,7 +120,6 @@ def test_verify_chain_valid(tmp_path: Path):
 
 def test_verify_chain_wrong_ca(tmp_path: Path):
     ca_key = make_key()
-    ca = make_cert(subject_cn="Real CA", issuer_cn="Real CA", key=ca_key, ca=True, days_valid=365)
     other_ca_key = make_key()
     other = make_cert(subject_cn="Other CA", issuer_cn="Other CA", key=other_ca_key, ca=True, days_valid=365)
     leaf_key = make_key()

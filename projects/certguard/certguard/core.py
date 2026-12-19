@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from cryptography import x509
-from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed25519, ed448, rsa
 from cryptography.x509.oid import ExtensionOID, NameOID
 
@@ -82,7 +82,6 @@ def load_certificate(path: str | Path) -> tuple[x509.Certificate, str]:
 def load_certificates(path: str | Path) -> list[tuple[x509.Certificate, str]]:
     """Load one or more PEM certificates (or a single DER cert)."""
     data = _read_bytes(path)
-    certs: list[tuple[x509.Certificate, str]] = []
     # PEM may contain multiple certs
     try:
         pem_certs = x509.load_pem_x509_certificates(data)

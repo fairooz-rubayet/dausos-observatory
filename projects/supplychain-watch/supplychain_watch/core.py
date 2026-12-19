@@ -82,7 +82,9 @@ def _parse_pyproject(text: str) -> list[dict[str, str]]:
             for ch in s:
                 if ch in ('"', "'"):
                     if not in_q:
-                        in_q = True; quote = ch; cur = ""
+                        in_q = True
+                        quote = ch
+                        cur = ""
                     elif quote == ch:
                         in_q = False
                         if cur and not cur.endswith(":"):

@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import Optional
-import socket, os, platform, json, hashlib
+import socket
+import platform
+import hashlib
 
 router = APIRouter()
 

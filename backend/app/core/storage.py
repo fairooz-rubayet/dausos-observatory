@@ -1,5 +1,4 @@
 import sqlite3
-from pathlib import Path
 from app.core.config import settings
 
 def get_conn():

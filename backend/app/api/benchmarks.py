@@ -1,7 +1,10 @@
 from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import List, Optional
-import time, statistics, platform, subprocess, shutil
+from typing import Optional
+import statistics
+import platform
+import subprocess
+import shutil
 
 router = APIRouter()
 
