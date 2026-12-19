@@ -342,10 +342,10 @@ input[type="range"].wb-input { padding: 0; accent-color: #7fd1c8; border: none; 
    because every rule uses the semantic variables.
    ============================================================ */
 :root {
-  --serif-display: "Space Grotesk", "Inter", sans-serif;
-  --serif: "Inter", system-ui, sans-serif;
+  --serif-display: "DM Serif Display", Georgia, serif;
+  --serif: "Source Serif 4", Georgia, serif;
 }
-body { font-size: 15px; line-height: 1.65; }
+body { font-size: 16.5px; line-height: 1.7; }
 body::before {
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
@@ -360,7 +360,7 @@ body::before {
 
 /* Header: instrument strip */
 .brand-mark { border-radius: 0; position: relative; }
-.brand-name { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: 0.08em; }
+.brand-name { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: 0.04em; }
 .main-nav a { text-transform: uppercase; }
 .theme-toggle { border-radius: 0; }
 .btn { border-radius: 0; clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); letter-spacing: 0.12em; }
@@ -370,8 +370,8 @@ body::before {
 /* Hero: technical plate */
 .hero { padding-top: 56px; }
 .hero-title {
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.015em;
   font-size: clamp(42px, 5.6vw, 76px);
@@ -385,7 +385,7 @@ body::before {
 @supports not (-webkit-text-stroke: 1px black) {
   .hero-title em { color: var(--accent); }
 }
-.hero-lead { font-size: 16px; }
+.hero-lead { font-size: 18.5px; }
 .eyebrow {
   border: 1px solid var(--line-strong);
   background: var(--surface);
@@ -442,8 +442,8 @@ body::before {
   color: var(--faint);
 }
 .sec-title {
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: -0.01em;
   font-size: clamp(30px, 3.6vw, 48px);
@@ -454,11 +454,12 @@ body::before {
 
 /* Ruled data rows */
 .ruled-item h3, .impl-row h3, .ref-title, .spec-group-head h3, .steps h3 {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.01em;
 }
-.ruled-item h3 { font-size: 20px; font-weight: 600; }
+.ruled-item h3 { font-size: 21px; font-weight: 400; }
 .ruled-num, .impl-num, .step-num { font-weight: 600; }
 .dash-list li::before { content: "▸"; color: var(--accent); width: auto; height: auto; top: 0.1em; background: none; font-size: 11px; }
 
@@ -483,7 +484,7 @@ body::before {
   font-size: 13px;
   color: var(--faint);
 }
-.spec-entry h4 { font-family: "Space Grotesk", sans-serif; text-transform: uppercase; font-size: 15px; letter-spacing: 0.04em; }
+.spec-entry h4 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; text-transform: uppercase; font-size: 17px; letter-spacing: 0.04em; }
 .spec-summary { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent-deep); }
 .spec-id { border: 1px solid var(--line-strong); padding: 3px 8px; color: var(--ink-2); }
 .glossary-item { border-bottom: 1px dashed var(--line-strong); }
