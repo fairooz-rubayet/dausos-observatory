@@ -11,7 +11,7 @@ Reproducible local command benchmark runner with environment metadata and JSON/C
 ## Usage
 ```bash
 pip install -e ".[dev]"
-benchmark-lab --name python-noop --runs 5 --json-out result.json --csv-out result.csv -- python -c "pass"
+benchmark-lab --name python-noop --runs 5 --json-out result.json --csv-out result.csv, python -c "pass"
 ```
 
 ## Safety / honesty

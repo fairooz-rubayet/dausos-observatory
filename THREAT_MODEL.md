@@ -14,11 +14,11 @@ This document describes the threat model for the **DAUSOS ECOSYSTEM** tools (thi
 
 ## Trust boundaries
 
-1. **User-provided files** (certs, PCAPs, configs, manifests) — untrusted input.
-2. **Local OS/environment** — partially trusted; may contain sensitive env vars.
-3. **Network targets** (benchmark ping/HTTP) — untrusted; only contacted when explicitly requested.
-4. **Upstream Dausos spec/repos** — external reference; verified by humans/maintainers, not blindly trusted at runtime.
-5. **Dependencies** (npm/pypi/crates) — supply-chain risk.
+1. **User-provided files** (certs, PCAPs, configs, manifests), untrusted input.
+2. **Local OS/environment**, partially trusted; may contain sensitive env vars.
+3. **Network targets** (benchmark ping/HTTP), untrusted; only contacted when explicitly requested.
+4. **Upstream Dausos spec/repos**, external reference; verified by humans/maintainers, not blindly trusted at runtime.
+5. **Dependencies** (npm/pypi/crates), supply-chain risk.
 
 ## Threats and mitigations
 

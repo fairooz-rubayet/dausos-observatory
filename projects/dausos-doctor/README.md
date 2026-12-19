@@ -11,10 +11,10 @@ Read-only diagnostic CLI for Dausos development environments.
 
 ## Usage
 ```bash
-cargo run -- check
-cargo run -- check --json
-cargo run -- version
-cargo run -- config validate ./config.toml
+cargo run, check
+cargo run, check --json
+cargo run, version
+cargo run, config validate ./config.toml
 ```
 
 ## Exit codes

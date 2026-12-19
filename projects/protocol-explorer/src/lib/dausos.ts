@@ -96,7 +96,7 @@ export function hmacSha256(key: Uint8Array, msg: Uint8Array): Uint8Array {
   return sha256(concat(opad, sha256(concat(ipad, msg))));
 }
 
-/** HKDF-SHA256 (RFC 5869), empty salt, L=32 — spec §4.4. */
+/** HKDF-SHA256 (RFC 5869), empty salt, L=32, spec §4.4. */
 export function hkdfSha256(ikm: Uint8Array, info: Uint8Array): Uint8Array {
   const salt = new Uint8Array(32);
   const prk = hmacSha256(salt, ikm);
@@ -213,7 +213,7 @@ export function parseNonce(nonce: Uint8Array, alg: AlgName) {
     if (counter === 0n) errors.push('counter 0 is rejected by receivers before authentication (§5.4)');
   }
   const marker = nonce.length ? nonce[0] : null;
-  const markerLabel = marker === 0x00 ? 'client (0x00)' : marker === 0x80 ? 'server (0x80)' : `0x${(marker ?? 0).toString(16).padStart(2,'0')} (unrecognised — receivers ignore prefix)`;
+  const markerLabel = marker === 0x00 ? 'client (0x00)' : marker === 0x80 ? 'server (0x80)' : `0x${(marker ?? 0).toString(16).padStart(2,'0')} (unrecognised, receivers ignore prefix)`;
   return { counter, marker, markerLabel, valid: errors.length === 0, errors };
 }
 

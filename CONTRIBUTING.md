@@ -54,9 +54,9 @@ ruff check .
 ```bash
 cd projects/dausos-doctor
 cargo fmt --check
-cargo clippy -- -D warnings
+cargo clippy, -D warnings
 cargo test
-cargo run -- check
+cargo run, check
 ```
 
 ## Pull requests

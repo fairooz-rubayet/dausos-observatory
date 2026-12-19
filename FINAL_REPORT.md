@@ -1,16 +1,16 @@
-# FINAL_REPORT.md — DAUSOS ECOSYSTEM
+# FINAL_REPORT.md, DAUSOS ECOSYSTEM
 
 ## Executive summary
 
 The repository was audited and transformed from a single MVP (Dausos Observatory) into a **DAUSOS ECOSYSTEM monorepo** with 10 clearly separated projects, ecosystem documentation, security/threat-model docs, and GitHub CI/templates. The work was done locally without publishing, without creating a remote repo, without pushing, and without overwriting Git history.
 
-**Not performed (intentional/safety):** auto-publishing to GitHub, creating a remote repo, pushing commits, or shutting down the machine. The mission explicitly forbids auto-publish/push; the user also requested shutdown after publish — shutdown was **not** executed.
+**Not performed (intentional/safety):** auto-publishing to GitHub, creating a remote repo, pushing commits, or shutting down the machine. The mission explicitly forbids auto-publish/push; the user also requested shutdown after publish, shutdown was **not** executed.
 
 ---
 
 ## Phase results
 
-### Phase 1 — Audit & implementation plan ✅
+### Phase 1, Audit & implementation plan ✅
 - Inspected the full repo (`C:\Users\Sam\dausos-observatory`, git repo, `master`, 1 existing commit).
 - Reviewed existing backend/frontend/docs and identified gaps (missing 9 projects, missing ecosystem docs/CI/license/tests, protocol summary simplifications, no cert/doctor tools).
 - Verified Dausos protocol facts against official sources:
@@ -19,30 +19,30 @@ The repository was audited and transformed from a single MVP (Dausos Observatory
   - https://github.com/surfshark/dausos/blob/main/PATENTS.md
 - Created `IMPLEMENTATION_PLAN.md`.
 
-### Phase 2 — Shared architecture & hygiene ✅
+### Phase 2, Shared architecture & hygiene ✅
 - Added ecosystem docs: `README.md` (rewritten), `LICENSE` (Apache-2.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` (expanded), `ARCHITECTURE.md`, `THREAT_MODEL.md`, `CHANGELOG.md`, `.editorconfig`.
 - Kept existing `backend/`, `frontend/`, `docs/` intact as Observatory (Project 9).
 
-### Phase 3 — Protocol Explorer (Project 1) ✅
+### Phase 3, Protocol Explorer (Project 1) ✅
 - Created standalone Vite + React + TypeScript app in `projects/protocol-explorer/`.
 - Includes: overview, control-plane/data-plane/crypto/session sections, architecture diagram (illustrative), searchable glossary, illustrative step-through simulation (labeled), responsive/security-themed UI, spec-source references.
 - Distinguishes actual protocol behavior (spec-sourced) from illustrative simulation.
 - Tests: Vitest + Testing Library. Build: production build succeeds.
 
-### Phase 4 — CertGuard (Project 2) ✅
+### Phase 4, CertGuard (Project 2) ✅
 - Created Python package/CLI in `projects/certguard/`.
 - Commands: `inspect`, `fingerprint`, `verify-pin --sha256`, `verify-chain --ca-bundle`.
 - Features: PEM/DER parsing, metadata, validity, SHA-256 DER fingerprint, pin verification, basic chain verification against provided CA bundle only, JSON/human output, safe errors.
 - Security: no private key handling, no network calls, local files only, 2 MiB limit.
 - Tests: pytest with generated cert fixtures (valid/expired/wrong CA/malformed/CLI).
 
-### Phase 5 — Dausos Doctor (Project 3) ✅
+### Phase 5, Dausos Doctor (Project 3) ✅
 - Created Rust CLI in `projects/dausos-doctor/` (std-only, no external deps for portability).
 - Commands: `check [--json]`, `version [--json]`, `config validate <path> [--json]`.
 - Features: env/dependency checks, redacted sensitive env handling, config validation (TOML basic), read-only diagnostics, exit codes.
 - Code compiles (`cargo check` passes). Tests are included.
 
-### Phase 6 — Remaining 7 projects ✅
+### Phase 6, Remaining 7 projects ✅
 - **Benchmark Lab** (`projects/benchmark-lab/`, Python): reproducible local command benchmark runner, env metadata, JSON/CSV export.
 - **PacketScope** (`projects/packetscope/`, Python): stdlib PCAP parser for metadata/flow summary, IP redaction default, pcapng limitation reported.
 - **SDK Starter** (`projects/sdk-starter/`, TypeScript): typed interfaces + mock adapter + example; explicitly no real Dausos connection.
@@ -51,18 +51,18 @@ The repository was audited and transformed from a single MVP (Dausos Observatory
 - **Observatory** (`backend/` + `frontend/`, existing): preserved and documented; backend smoke import passes.
 - **Trust Ledger** (`projects/trust-ledger/`, Python): local hash-verified release/advisory/audit/note ledger with tamper detection and artifact hash verification.
 
-### Phase 7 — Security hardening ✅
+### Phase 7, Security hardening ✅
 - SECURITY.md, THREAT_MODEL.md added/expanded.
 - Honest claims: no audit claim, no Surfshark endorsement, no fake Dausos compatibility.
 - No custom crypto, no hidden telemetry/network calls in new tools.
 - Safe input handling and redaction patterns in tools.
 
-### Phase 8 — Testing & CI ✅
+### Phase 8, Testing & CI ✅
 - Added `.github/workflows/ci.yml` (Python matrix, observatory backend/frontend, protocol-explorer, sdk-starter, Rust fmt/clippy/test).
 - Added Dependabot config and issue/PR templates.
 - Ran local tests/builds (see results below).
 
-### Phase 9 — Docs & GitHub readiness ✅
+### Phase 9, Docs & GitHub readiness ✅
 - Per-project READMEs added.
 - CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, ARCHITECTURE, THREAT_MODEL present.
 - Publication commands provided below.
@@ -94,15 +94,15 @@ The repository was audited and transformed from a single MVP (Dausos Observatory
 - `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`
 
 ### Created (projects)
-- `projects/protocol-explorer/` — Vite/React/TS app (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/*`, `tests/*`, `README.md`)
-- `projects/certguard/` — Python package (`pyproject.toml`, `certguard/*`, `tests/*`, `README.md`)
-- `projects/dausos-doctor/` — Rust CLI (`Cargo.toml`, `src/main.rs`, `README.md`)
-- `projects/benchmark-lab/` — Python package + tests + README
-- `projects/packetscope/` — Python package + tests + README
-- `projects/sdk-starter/` — TS package + tests + example + README
-- `projects/supplychain-watch/` — Python package + tests + README
-- `projects/network-sandbox/` — Python package + scenario + tests + README
-- `projects/trust-ledger/` — Python package + tests + README
+- `projects/protocol-explorer/`, Vite/React/TS app (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/*`, `tests/*`, `README.md`)
+- `projects/certguard/`, Python package (`pyproject.toml`, `certguard/*`, `tests/*`, `README.md`)
+- `projects/dausos-doctor/`, Rust CLI (`Cargo.toml`, `src/main.rs`, `README.md`)
+- `projects/benchmark-lab/`, Python package + tests + README
+- `projects/packetscope/`, Python package + tests + README
+- `projects/sdk-starter/`, TS package + tests + example + README
+- `projects/supplychain-watch/`, Python package + tests + README
+- `projects/network-sandbox/`, Python package + scenario + tests + README
+- `projects/trust-ledger/`, Python package + tests + README
 - `projects/observatory/README.md`
 
 ### Modified
@@ -136,7 +136,7 @@ The repository was audited and transformed from a single MVP (Dausos Observatory
 - **Dausos Doctor (cargo check):** passed (`Finished dev profile`)
 
 ### Not fully executed (environment limitation) ⚠️
-- **Dausos Doctor (cargo test / run / clippy link-time build):** could not link on this machine. `rustc/cargo` are installed, but MSVC Build Tools linker (`link.exe`) is unavailable and the installed MinGW is 32-bit/old (gcc 6.3.0) incompatible with Rust's windows-gnu targets. **Source compiles with `cargo check`.** On a standard Rust environment with a working linker (MSVC Build Tools or compatible mingw-w64), run: `cargo fmt --check && cargo clippy -- -D warnings && cargo test`.
+- **Dausos Doctor (cargo test / run / clippy link-time build):** could not link on this machine. `rustc/cargo` are installed, but MSVC Build Tools linker (`link.exe`) is unavailable and the installed MinGW is 32-bit/old (gcc 6.3.0) incompatible with Rust's windows-gnu targets. **Source compiles with `cargo check`.** On a standard Rust environment with a working linker (MSVC Build Tools or compatible mingw-w64), run: `cargo fmt --check && cargo clippy, -D warnings && cargo test`.
 
 ### Not executed (would require additional setup/time) ⚠️
 - Full `npm ci/build` for existing Observatory frontend (deps already present in repo but not revalidated in this run).
@@ -222,7 +222,7 @@ cd projects/certguard; ..\..\backend\.venv\Scripts\python.exe -m pytest -q; cd .
 cd projects/protocol-explorer; npm test; npm run build; cd ../..
 cd projects/sdk-starter; npm test; npm run typecheck; cd ../..
 # Rust (on a machine with proper linker)
-cd projects/dausos-doctor; cargo fmt --check; cargo clippy -- -D warnings; cargo test; cd ../..
+cd projects/dausos-doctor; cargo fmt --check; cargo clippy, -D warnings; cargo test; cd ../..
 
 # 3) Create a NEW commit (does not rewrite history)
 cd C:\Users\Sam\dausos-observatory

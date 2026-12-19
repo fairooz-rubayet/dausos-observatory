@@ -4,7 +4,7 @@
 
 - [x] Stage 1: Research official Dausos spec/source and produce feasibility report.
 - [x] Stage 2: Architecture and UI design draft.
-- [x] Stage 3: Initial implementation — FastAPI backend + React UI skeleton, Overview dashboard, Protocol Explorer, PCAP import API, benchmark/security/report APIs, docs.
+- [x] Stage 3: Initial implementation, FastAPI backend + React UI skeleton, Overview dashboard, Protocol Explorer, PCAP import API, benchmark/security/report APIs, docs.
 
 ## Next (hardening / full lab)
 

@@ -60,7 +60,7 @@ certguard inspect path/to/cert.pem
 ### Dausos Doctor (Project 3)
 ```bash
 cd projects/dausos-doctor
-cargo run -- check
+cargo run, check
 ```
 
 ### Observatory (Project 9)
@@ -132,4 +132,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Please read [SECURITY.md](SECURITY.md) b
 
 ## License
 
-This repository's original code is licensed under the Apache License 2.0 — see [LICENSE](LICENSE). Upstream Dausos materials are governed by their respective licenses (spec/docs: CC-BY-4.0; upstream code: Apache-2.0). "Dausos" is a trademark of Surfshark B.V.
+This repository's original code is licensed under the Apache License 2.0, see [LICENSE](LICENSE). Upstream Dausos materials are governed by their respective licenses (spec/docs: CC-BY-4.0; upstream code: Apache-2.0). "Dausos" is a trademark of Surfshark B.V.

@@ -62,9 +62,9 @@ function TopologyFigure() {
         <line x1="446" y1="188" x2="194" y2="188" style={{ stroke: 'var(--amber)' }} strokeWidth="1.6" markerEnd="url(#ah2)" />
         <text x="288" y="158" fontSize="11" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--amber)' }}>UDP DATA PLANE</text>
         <text x="272" y="181" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>AEAD-SEALED IPV4 · NONCE+COUNTER</text>
-        <text x="196" y="238" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>SIMPLIFIED TOPOLOGY — NORMATIVE DETAIL IN SPECIFICATION.MD</text>
+        <text x="196" y="238" fontSize="9" fontFamily="'IBM Plex Mono', monospace" style={{ fill: 'var(--muted)' }}>SIMPLIFIED TOPOLOGY, NORMATIVE DETAIL IN SPECIFICATION.MD</text>
       </svg>
-      <figcaption className="fig-caption"><span>CONTROL / DATA SPLIT</span><span className="fig-dim">ILLUSTRATIVE — NOT LIVE STATE</span></figcaption>
+      <figcaption className="fig-caption"><span>CONTROL / DATA SPLIT</span><span className="fig-dim">ILLUSTRATIVE, NOT LIVE STATE</span></figcaption>
     </figure>
   )
 }
@@ -79,7 +79,7 @@ function SpecGroup({ heading, source, items }: { heading: string; source: string
           <div className="spec-entry-top"><h4>{item.title}</h4><span className="spec-id">{item.id}</span></div>
           <p className="spec-summary">{item.summary}</p>
           <ul className="dash-list">{item.details.map((d, i) => <li key={i}>{d}</li>)}</ul>
-          <p className="spec-source">Source — {item.source}</p>
+          <p className="spec-source">Source, {item.source}</p>
         </article>
       ))}
     </div>
@@ -158,8 +158,7 @@ export default function App() {
               <h1 className="hero-title">Dausos, documented<em>to be tested.</em></h1>
               <p className="hero-lead">
                 An engineering observatory for the Dausos VPN protocol: its TLS 1.3 control plane authenticated
-                with ML-DSA-87, its hybrid X25519 + ML-KEM-1024 key exchange, and its AEAD-sealed UDP data plane —
-                presented as a readable specification <strong>and</strong> as a working browser laboratory you can run yourself.
+                with ML-DSA-87, its hybrid X25519 + ML-KEM-1024 key exchange, and its AEAD-sealed UDP data plane, presented as a readable specification <strong>and</strong> as a working browser laboratory you can run yourself.
               </p>
               <div className="hero-actions">
                 <a className="btn btn-primary" href="#workbench">Open the workbench</a>
@@ -176,7 +175,7 @@ export default function App() {
               <div className="status-rows">
                 <div className="status-row"><span className="status-key">Study type</span><span className="status-val">Specification & computation</span></div>
                 <div className="status-row"><span className="status-key">Browser lab</span><span className="status-val"><span className="status-dot" />Real formulas, your inputs</span></div>
-                <div className="status-row"><span className="status-key">Connections made</span><span className="status-val">None — this page is offline</span></div>
+                <div className="status-row"><span className="status-key">Connections made</span><span className="status-val">None, this page is offline</span></div>
               </div>
             </div>
           </div>
@@ -187,7 +186,7 @@ export default function App() {
 
         <div className="intro-strip">
           <div className="wrap intro-strip-inner">
-            <p className="intro-strip-text"><span className="strip-label">Field note</span>Every number on this page is computed from the published specification — or clearly labelled illustrative. Nothing here claims a live tunnel.</p>
+            <p className="intro-strip-text"><span className="strip-label">Field note</span>Every number on this page is computed from the published specification, or clearly labelled illustrative. Nothing here claims a live tunnel.</p>
             <div className="intro-strip-marks" aria-hidden="true"><span>ML-KEM-1024</span><span>X25519</span><span>ML-DSA-87</span><span>SHAKE256</span><span>HKDF-SHA256</span></div>
           </div>
         </div>
@@ -195,12 +194,12 @@ export default function App() {
         {/* 01 OVERVIEW */}
         <section className="section" id="overview">
           <div className="wrap">
-            <Head n="01" label="Overview" title="A session is the" em="unit of design." lead="Dausos is a client–server VPN protocol for consumer devices. Each connection is a session with its own tunnel interface, its own /31 address pair, its own leased UDP ports, and its own keys (Specification §1). Four facts carry the whole design:" />
+            <Head n="01" label="Overview" title="A session is the" em="unit of design." lead="Dausos is a client-server VPN protocol for consumer devices. Each connection is a session with its own tunnel interface, its own /31 address pair, its own leased UDP ports, and its own keys (Specification §1). Four facts carry the whole design:" />
             <div className="ruled-list">
               {[
-                ['Control plane', 'HTTPS over TCP, TLS 1.3 only', 'Hybrid SecP384r1MLKEM1024 key share; the server presents an ML-DSA-87 chain (leaf + intermediate) verified against configured roots only — never the system store. Endpoints: /connect, /rekey, /disconnect, /check (§3).'],
+                ['Control plane', 'HTTPS over TCP, TLS 1.3 only', 'Hybrid SecP384r1MLKEM1024 key share; the server presents an ML-DSA-87 chain (leaf + intermediate) verified against configured roots only, never the system store. Endpoints: /connect, /rekey, /disconnect, /check (§3).'],
                 ['Data plane', 'UDP, one datagram per inner IPv4 packet', 'AEAD-sealed with AEGIS-256X2 (0), ChaCha20-Poly1305 (1) or AES-256-GCM (2). Nonce = direction marker + zero pad + LE64 counter from 1; replay window ≥ 1024 (§5).'],
-                ['Key exchange', 'Ephemeral X25519 + ML-KEM-1024', 'A SHAKE256 transcript-bound secret (§4.3) feeds HKDF-SHA256 keys for each direction, confirmation, and session control (§4.4–§4.6). The client verifies the server’s confirmation tag before installing any key.'],
+                ['Key exchange', 'Ephemeral X25519 + ML-KEM-1024', 'A SHAKE256 transcript-bound secret (§4.3) feeds HKDF-SHA256 keys for each direction, confirmation, and session control (§4.4 - §4.6). The client verifies the server’s confirmation tag before installing any key.'],
                 ['Session', 'One tunnel, one /31, leased ports', 'Rekey replaces both direction keys at once, resets counters, and clears the replay window. The server follows the client’s authenticated address per port (roaming, §5.6); keepalives are client→server only (§5.7).'],
               ].map(([k, v, d], i) => (
                 <article className="ruled-item" key={k}>
@@ -215,7 +214,7 @@ export default function App() {
         {/* 02 ARCHITECTURE */}
         <section className="section" id="architecture">
           <div className="wrap">
-            <Head n="02" label="Architecture" title="Two planes," em="one session." lead="The control plane negotiates and authenticates; the data plane only carries sealed packets. The figure in the hero shows the documented split — the steps below follow a connection from TLS handshake to first datagram." />
+            <Head n="02" label="Architecture" title="Two planes," em="one session." lead="The control plane negotiates and authenticates; the data plane only carries sealed packets. The figure in the hero shows the documented split, the steps below follow a connection from TLS handshake to first datagram." />
             <div className="arch-grid">
               <TopologyFigure />
               <ol className="steps">
@@ -223,9 +222,9 @@ export default function App() {
                   ['Configure out of band', 'Server hostname, address, root certificate(s) and a non-empty shared label must already agree (§1.2).'],
                   ['TLS 1.3 handshake', 'Hybrid SecP384r1MLKEM1024 share; ML-DSA-87 leaf + intermediate checked against the configured roots with hostname verification (§3.1, §3.3).'],
                   ['POST /connect', 'Ephemeral X25519 public key (32 B), ML-KEM-1024 encapsulation key (1568 B), algorithm and sizing parameters (§3.2).'],
-                  ['Server derives & confirms', 'ss_X, (ss_M, ct_M), transcript-bound secret, HKDF keys, and HMAC confirmation tag returned in SessionResponse (§4.2–§4.5).'],
+                  ['Server derives & confirms', 'ss_X, (ss_M, ct_M), transcript-bound secret, HKDF keys, and HMAC confirmation tag returned in SessionResponse (§4.2 - §4.5).'],
                   ['Data plane', 'Sealed IPv4 datagrams with direction AAD; replay window after authentication; server learns the client endpoint per port (§5).'],
-                  ['Rekey / disconnect', 'Both directions rekey together; control key proves session ownership on /rekey and /disconnect (§4.6–§4.7).'],
+                  ['Rekey / disconnect', 'Both directions rekey together; control key proves session ownership on /rekey and /disconnect (§4.6 - §4.7).'],
                 ].map(([t, d], i) => (
                   <li key={t}><span className="step-num">{String(i + 1).padStart(2, '0')}</span><div><h3>{t}</h3><p>{d}</p></div></li>
                 ))}
@@ -237,7 +236,7 @@ export default function App() {
         {/* 03 SPECIFICATION */}
         <section className="section" id="specification">
           <div className="wrap">
-            <Head n="03" label="Protocol specification" title="The specification," em="searchable." lead="Every entry below is taken from the official Dausos Specification v1.0 and keeps its section reference. Search filters all groups at once — try “replay”, “hkdf”, or “keepalive”." />
+            <Head n="03" label="Protocol specification" title="The specification," em="searchable." lead="Every entry below is taken from the official Dausos Specification v1.0 and keeps its section reference. Search filters all groups at once, try “replay”, “hkdf”, or “keepalive”." />
             <div className="search-row">
               <label className="search-label" htmlFor="spec-search">SEARCH</label>
               <input id="spec-search" className="search-input" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Terms, endpoints, algorithms, fields…" aria-label="Search protocol documentation" />
@@ -267,7 +266,7 @@ export default function App() {
         {/* 04 WORKBENCH */}
         <section className="section section-bench" id="workbench">
           <div className="wrap">
-            <Head n="04" label="Protocol workbench" title="Don’t just read it." em="Run it." lead="A browser laboratory built from the specification’s own formulas. Every tool computes real outputs from inputs you control — and says plainly where the laboratory ends: no X25519, ML-KEM or ML-DSA is executed here, and nothing connects to any server." />
+            <Head n="04" label="Protocol workbench" title="Don’t just read it." em="Run it." lead="A browser laboratory built from the specification’s own formulas. Every tool computes real outputs from inputs you control, and says plainly where the laboratory ends: no X25519, ML-KEM or ML-DSA is executed here, and nothing connects to any server." />
             <Workbench />
           </div>
         </section>
@@ -281,7 +280,7 @@ export default function App() {
                 <h3 className="sub-label">What is verified here</h3>
                 <ul className="dash-list big">
                   <li>SHAKE256 and SHA-256 outputs cross-checked against Python <span className="mono">hashlib</span> during development; asserted in the repo’s Vitest suite.</li>
-                  <li>MTU defaults (1424 / 1444 on a 1500-byte link), nonce counter-0 rejection, replay-window behaviour and flow-hash symmetry — all §5/§6 formulas executed live.</li>
+                  <li>MTU defaults (1424 / 1444 on a 1500-byte link), nonce counter-0 rejection, replay-window behaviour and flow-hash symmetry, all §5/§6 formulas executed live.</li>
                   <li>Message constraints from §3.2 (key sizes, algorithm ids, protocol version) on synthetic examples you can break.</li>
                 </ul>
               </div>
@@ -290,7 +289,7 @@ export default function App() {
                 <ul className="dash-list big">
                   <li>No live Dausos session is established anywhere on this site; no packets are sent or received.</li>
                   <li>X25519, ML-KEM-1024 and ML-DSA-87 operations are explained, never executed or faked in the browser.</li>
-                  <li>Passing these checks proves the documented formulas were implemented faithfully — it is not a security audit of Dausos or of this site.</li>
+                  <li>Passing these checks proves the documented formulas were implemented faithfully, it is not a security audit of Dausos or of this site.</li>
                 </ul>
               </div>
             </div>
@@ -301,13 +300,13 @@ export default function App() {
         {/* 06 IMPLEMENTATION */}
         <section className="section" id="implementation">
           <div className="wrap">
-            <Head n="06" label="Implementation" title="Where this site" em="sits in the ecosystem." lead="This observatory is Project 1 of the DAUSOS ECOSYSTEM monorepo. The other projects are independent tools around the same protocol — each is honest about what it does and does not do." />
+            <Head n="06" label="Implementation" title="Where this site" em="sits in the ecosystem." lead="This observatory is Project 1 of the DAUSOS ECOSYSTEM monorepo. The other projects are independent tools around the same protocol, each is honest about what it does and does not do." />
             <div className="impl-rows">
               {[
                 ['01', 'Protocol Explorer (this site)', 'React + TypeScript observatory and browser workbench, deployed to GitHub Pages.'],
                 ['02', 'CertGuard', 'Python X.509 inspection CLI: fingerprinting, pin and chain verification against a supplied bundle.'],
                 ['03', 'Dausos Doctor', 'Rust read-only diagnostics CLI with JSON output and config validation.'],
-                ['04–08 · 10', 'Benchmark Lab · PacketScope · SDK Starter · SupplyChain Watch · Network Sandbox · Trust Ledger', 'Local, offline-first utilities: reproducible benchmarks, PCAP metadata summaries, typed integration examples, manifest inventories, network-condition scenarios, and a hash-verified release ledger.'],
+                ['04-08 · 10', 'Benchmark Lab · PacketScope · SDK Starter · SupplyChain Watch · Network Sandbox · Trust Ledger', 'Local, offline-first utilities: reproducible benchmarks, PCAP metadata summaries, typed integration examples, manifest inventories, network-condition scenarios, and a hash-verified release ledger.'],
                 ['09', 'Observatory', 'FastAPI + React local dashboard preserved in the repo root (backend/ + frontend/).'],
               ].map(([n, t, d]) => (
                 <article className="impl-row" key={n}>
@@ -325,10 +324,10 @@ export default function App() {
             <Head n="07" label="References" title="Sources &" em="provenance." />
             <div className="ref-rows">
               {[
-                ['Dausos Protocol Specification v1.0', 'Normative source for every claim on this page — control plane §3, key exchange §4, data plane §5, session parameters §6.', SPEC_META.source],
+                ['Dausos Protocol Specification v1.0', 'Normative source for every claim on this page, control plane §3, key exchange §4, data plane §5, session parameters §6.', SPEC_META.source],
                 ['surfshark/dausos', 'Upstream specification & governance repository (CC-BY-4.0).', SPEC_META.repo],
                 ['Upstream implementations', 'dausos-crypto · dausos-core · dausos-client · dausos-cli · dausos-server (Apache-2.0). Real connections belong to these, not to this site.', 'https://github.com/surfshark/dausos-crypto'],
-                ['Patent notice', 'Netflow UAB (Surfshark) patent notice for independent implementations — read before building on the spec without official code.', 'https://github.com/surfshark/dausos/blob/main/PATENTS.md'],
+                ['Patent notice', 'Netflow UAB (Surfshark) patent notice for independent implementations, read before building on the spec without official code.', 'https://github.com/surfshark/dausos/blob/main/PATENTS.md'],
                 ['This repository', 'DAUSOS ECOSYSTEM monorepo: source, tests (including the workbench crypto vectors), CI, and deployment workflow.', 'https://github.com/fairooz-rubayet/dausos-observatory'],
               ].map(([t, d, href]) => (
                 <a className="ref-row" key={t} href={href} target="_blank" rel="noreferrer">
@@ -344,7 +343,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <p><span className="footer-name">DAUSOS / Engineering Observatory</span><span>Independent protocol study — computed in your browser</span></p>
+          <p><span className="footer-name">DAUSOS / Engineering Observatory</span><span>Independent protocol study, computed in your browser</span></p>
           <p className="footer-right"><span>Spec v1.0 · Protocol v1</span><a href={SPEC_META.repo} target="_blank" rel="noreferrer">Upstream ↗</a></p>
         </div>
       </footer>

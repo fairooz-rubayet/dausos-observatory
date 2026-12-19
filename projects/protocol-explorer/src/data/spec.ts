@@ -44,10 +44,10 @@ export const CONTROL_PLANE: SpecItem[] = [
     title: 'Endpoints',
     summary: '/connect, /rekey, /disconnect, /check.',
     details: [
-      'POST /connect — authenticate, create a session, exchange keys (ConnectRequest -> SessionResponse).',
-      'POST /rekey — exchange new keys, extend the session (RekeyRequest -> SessionResponse).',
-      'POST /disconnect — end the session (DisconnectRequest -> 200 empty).',
-      'any /check — liveness (200 empty).',
+      'POST /connect, authenticate, create a session, exchange keys (ConnectRequest -> SessionResponse).',
+      'POST /rekey, exchange new keys, extend the session (RekeyRequest -> SessionResponse).',
+      'POST /disconnect, end the session (DisconnectRequest -> 200 empty).',
+      'any /check, liveness (200 empty).',
       'Error responses have empty bodies; clients must not rely on error body content.'
     ],
     source: 'SPECIFICATION.md §3.2'

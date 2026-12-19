@@ -1,19 +1,19 @@
-# DAUSOS OBSERVATORY — Stage 1 Feasibility Report
+# DAUSOS OBSERVATORY, Stage 1 Feasibility Report
 
 **Date:** 2026-12-17  
-**Status:** Stage 1 (Research) complete — no application code implemented  
+**Status:** Stage 1 (Research) complete, no application code implemented  
 **Scope:** Independent research/education platform concept (not an official Surfshark product)
 
 ## 1. Sources inspected (actual source/spec, not README-only)
 
 Official repositories (cloned shallow, `main`, inspected locally):
-- `surfshark/dausos` (spec/docs repo) — `SPECIFICATION.md` v1.0 (protocol version 1), `THREAT-MODEL.md`, `SECURITY.md`, `TRADEMARKS.md`, `PATENTS.md`, `GOVERNANCE.md`, `LICENSE` (CC-BY-4.0), `surfshark-ml-dsa-root.pem`.
-- `surfshark/dausos-crypto` (Go, Apache-2.0) — `exchange/` (X25519+ML-KEM-1024, SHAKE256 transcript-bound secret), `encryption/` (HKDF direction/control keys, HMAC-SHA256 confirmation tag, AEAD seal/open, nonce, replay window), `certificate/` (ML-DSA-87 cert/key parsing). Tests present (`*_test.go`).
-- `surfshark/dausos-core` (Go, Apache-2.0) — data path: `device*.go`, `conn*.go`, `transporter_encrypt/decrypt.go`, `tun_*.go` (linux/darwin/windows), `keepalive.go`, `packet_filter.go`, `frame_pool.go`, `kernel/` (Windows driver IOCTL/ETW binding), `models/`.
-- `surfshark/dausos-client` (Go, Apache-2.0) — `client.go/session*.go` session lifecycle, `control/` HTTPS/TLS transport (ML-DSA-87 chain verification, PQS root registry), `event/hook.go` event codes (`rekey_*`, `session_expired_need_reconnect`), `mtuprobe/`.
-- `surfshark/dausos-cli` (Go, Apache-2.0) — reference CLI embedding: options/auth JSON, routing/DNS/firewall per OS (`net/`, `firewall/`), Windows driver install/remove/versions commands, reconnect/wake handling, `stats` command (cumulative wire bytes).
-- `surfshark/dausos-server` (Go, Apache-2.0, Linux-only) — control plane (`/connect,/rekey,/disconnect,/check`), session/port/address managers, rate limiting, file auth example, runner, deployment docs (certs/forwarding/nftables/iptables).
-- `surfshark/dausos-windows-kernel` (C, Apache-2.0) — NDIS 6.30 driver, AES-256-GCM via CNG, control device IOCTLs (configure/status/activate), ETW logging; README inspected (source not cloned in this pass).
+- `surfshark/dausos` (spec/docs repo), `SPECIFICATION.md` v1.0 (protocol version 1), `THREAT-MODEL.md`, `SECURITY.md`, `TRADEMARKS.md`, `PATENTS.md`, `GOVERNANCE.md`, `LICENSE` (CC-BY-4.0), `surfshark-ml-dsa-root.pem`.
+- `surfshark/dausos-crypto` (Go, Apache-2.0), `exchange/` (X25519+ML-KEM-1024, SHAKE256 transcript-bound secret), `encryption/` (HKDF direction/control keys, HMAC-SHA256 confirmation tag, AEAD seal/open, nonce, replay window), `certificate/` (ML-DSA-87 cert/key parsing). Tests present (`*_test.go`).
+- `surfshark/dausos-core` (Go, Apache-2.0), data path: `device*.go`, `conn*.go`, `transporter_encrypt/decrypt.go`, `tun_*.go` (linux/darwin/windows), `keepalive.go`, `packet_filter.go`, `frame_pool.go`, `kernel/` (Windows driver IOCTL/ETW binding), `models/`.
+- `surfshark/dausos-client` (Go, Apache-2.0), `client.go/session*.go` session lifecycle, `control/` HTTPS/TLS transport (ML-DSA-87 chain verification, PQS root registry), `event/hook.go` event codes (`rekey_*`, `session_expired_need_reconnect`), `mtuprobe/`.
+- `surfshark/dausos-cli` (Go, Apache-2.0), reference CLI embedding: options/auth JSON, routing/DNS/firewall per OS (`net/`, `firewall/`), Windows driver install/remove/versions commands, reconnect/wake handling, `stats` command (cumulative wire bytes).
+- `surfshark/dausos-server` (Go, Apache-2.0, Linux-only), control plane (`/connect,/rekey,/disconnect,/check`), session/port/address managers, rate limiting, file auth example, runner, deployment docs (certs/forwarding/nftables/iptables).
+- `surfshark/dausos-windows-kernel` (C, Apache-2.0), NDIS 6.30 driver, AES-256-GCM via CNG, control device IOCTLs (configure/status/activate), ETW logging; README inspected (source not cloned in this pass).
 
 Upstream metadata (GitHub API/raw): spec repo public, created 2026-12-14, default `main`, 24 stars at inspection time; all code repos Apache-2.0, spec repo CC-BY-4.0.
 
@@ -32,7 +32,7 @@ Upstream metadata (GitHub API/raw): spec repo public, created 2026-12-14, defaul
 - **Language/toolchain:** Go modules, `go 1.27.4` declared in all Go repos; dependencies include `golang.org/x/crypto`, `github.com/aegis-aead/go-libaegis` (cgo), `golang.org/x/sys/net/time`. Building requires a compatible Go toolchain; AEGIS256x2 requires CGO + libaegis (CLI notes CGO for AEGIS; crypto notes cgo build fails AEGIS at runtime when CGO disabled). AES-256-GCM and ChaCha20-Poly1305 are pure-Go paths.
 - **Component boundaries are clean:** crypto (primitives) -> core (data path/tun/udp/workers) -> client (session/control) -> cli (OS integration). Server reuses core+crypto. This is good for an observatory that wants to read/benchmark without modifying protocol.
 - **Client telemetry hooks exist (code):** `event.SetHook` receives codes like `rekey_process_started/finished`, `rekey_started/success/failure`, `session_expired_need_reconnect`. `Client.Stats()` / state exist (per README/API shape). CLI prints cumulative wire bytes on `stats`. CLI logs to stdout; log hook exists (`core/log` per server README).
-- **Windows kernel path:** Windows client data path is kernel driver (AES-256-GCM only). Driver exposes IOCTL status/counters and ETW logs (per driver README) — potential telemetry source, but requires admin + signed driver + WDK knowledge.
+- **Windows kernel path:** Windows client data path is kernel driver (AES-256-GCM only). Driver exposes IOCTL status/counters and ETW logs (per driver README), potential telemetry source, but requires admin + signed driver + WDK knowledge.
 - **Server is Linux-only** and needs CAP_NET_ADMIN, /dev/net/tun, UDP port range, nftables/iptables setup for safe deployment. Not turnkey on Windows host.
 - **No built-in packet capture/pcap/export/benchmark UI** in upstream repos (CLI is a minimal control program). This confirms the observatory is a new layer, not a re-skin.
 
@@ -67,7 +67,7 @@ Upstream metadata (GitHub API/raw): spec repo public, created 2026-12-14, defaul
 
 **Requires instrumentation / deeper integration (but not protocol changes):**
 - Per-direction key/nonce/replay-window internals: only via in-process library hooks or debug logs; not visible on wire.
-- Exact data-plane decrypt/inner packet classification: impossible without keys (by design). With keys (own test session) decryption would require custom tooling using dausos-crypto and captured secrets — high effort, sensitive; only for owned test session.
+- Exact data-plane decrypt/inner packet classification: impossible without keys (by design). With keys (own test session) decryption would require custom tooling using dausos-crypto and captured secrets, high effort, sensitive; only for owned test session.
 - Windows kernel driver counters/ETW: accessible but needs Windows ETW consumer + admin.
 - Server-side session/port allocation internals: need server logs/API (server has no observatory API).
 
@@ -80,7 +80,7 @@ Upstream metadata (GitHub API/raw): spec repo public, created 2026-12-14, defaul
 ## 7. Security / legal / ethical constraints (must carry into design)
 
 - Independent project; no Surfshark branding/endorsement. Name/logo "Dausos" are Surfshark trademarks (TRADEMARKS.md): use truthful nominative reference ("compatible with / based on Dausos by Surfshark" only where accurate); never imply endorsement or call modified product "Dausos".
-- Code repos Apache-2.0; spec CC-BY-4.0 (attribute). PATENTS.md notes patent applications and licence scope — observatory must not claim to grant patent rights; link to upstream notices.
+- Code repos Apache-2.0; spec CC-BY-4.0 (attribute). PATENTS.md notes patent applications and licence scope, observatory must not claim to grant patent rights; link to upstream notices.
 - No attacks against public VPN infrastructure; only owned/explicitly authorized test environments. No credential collection. No private browsing content capture. No decryption without legitimate keys.
 - Root cert `surfshark-ml-dsa-root.pem` fingerprint must be verified if used (spec gives SHA-256).
 - Least privilege for capture/monitoring; explicit confirmation before routing/firewall/system changes.
@@ -104,7 +104,7 @@ Upstream metadata (GitHub API/raw): spec repo public, created 2026-12-14, defaul
 
 1. **Stage 2:** architecture + UI shell (React/TS/Tailwind/Recharts frontend, FastAPI backend, SQLite, modular collectors) + demo-data mode labeled simulated.
 2. **Stage 3:** Protocol Explorer (spec-sourced diagrams/content) + Overview dashboard with real local metrics (psutil) and clear disconnected/demo states.
-3. **Stage 4:** Traffic monitor (interface listing, Scapy/tshark capture, PCAP/PCAPNG import, stats/graphs) — outer packets only.
+3. **Stage 4:** Traffic monitor (interface listing, Scapy/tshark capture, PCAP/PCAPNG import, stats/graphs), outer packets only.
 4. **Stage 5:** Crypto explorer (spec-sourced mechanism views + optional local benchmark of primitives via Python libs; no security-proof claims).
 5. **Stage 6:** Benchmark lab (user-supplied controlled targets; WireGuard/OpenVPN comparison only when installed/configured; store runs in SQLite).
 6. **Stage 7:** Security assessment (config/cert checks, DNS/IPv6 leak tests in authorized env, report export PDF/CSV).

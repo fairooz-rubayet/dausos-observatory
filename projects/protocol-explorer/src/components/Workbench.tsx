@@ -45,10 +45,10 @@ function KeyLab() {
   const [expectedTag, setExpectedTag] = useState('')
 
   const stages = [
-    { title: 'Transcript build', desc: 'Length-prefixed fields F(x)=BE32(len)||x in spec order (§4.3).', value: result ? `domain + label(“${label}”) + ss_X + ss_M + pk_X_client + pk_X_server + ek_M + ct_M` : '— run computation —' },
-    { title: 'SHAKE256 → secret', desc: 'FIPS 202 SHAKE256, 32-byte output. Never used directly as a key (§4.3).', value: result?.secret ?? '—' },
-    { title: 'HKDF-SHA256 keys', desc: 'Empty salt; info = dausos/v1/<alg>/<purpose> (§4.4).', value: result ? `c2s ${result.c2s.slice(0, 16)}… · s2c ${result.s2c.slice(0, 16)}…` : '—' },
-    { title: 'Confirmation tag', desc: 'HMAC-SHA256(key_confirm, pk_X_server || ct_M) (§4.5). Client MUST verify before installing keys.', value: result?.tag ?? '—' },
+    { title: 'Transcript build', desc: 'Length-prefixed fields F(x)=BE32(len)||x in spec order (§4.3).', value: result ? `domain + label(“${label}”) + ss_X + ss_M + pk_X_client + pk_X_server + ek_M + ct_M` : ', run computation, ' },
+    { title: 'SHAKE256 → secret', desc: 'FIPS 202 SHAKE256, 32-byte output. Never used directly as a key (§4.3).', value: result?.secret ?? ', ' },
+    { title: 'HKDF-SHA256 keys', desc: 'Empty salt; info = dausos/v1/<alg>/<purpose> (§4.4).', value: result ? `c2s ${result.c2s.slice(0, 16)}… · s2c ${result.s2c.slice(0, 16)}…` : ', ' },
+    { title: 'Confirmation tag', desc: 'HMAC-SHA256(key_confirm, pk_X_server || ct_M) (§4.5). Client MUST verify before installing keys.', value: result?.tag ?? ', ' },
   ]
 
   function compute() {
@@ -88,8 +88,8 @@ function KeyLab() {
   return (
     <div>
       <p className="wb-intro">
-        Computes the §4.3–§4.5 key schedule from <em>test-vector inputs you supply</em>. This page does not run
-        X25519 or ML-KEM and never connects anywhere — the shared secrets and public keys here are synthetic
+        Computes the §4.3 - §4.5 key schedule from <em>test-vector inputs you supply</em>. This page does not run
+        X25519 or ML-KEM and never connects anywhere, the shared secrets and public keys here are synthetic
         inputs, and every derived value after that point is a real SHAKE256 / HKDF-SHA256 / HMAC computation.
       </p>
       <div className="wb-grid">
@@ -115,7 +115,7 @@ function KeyLab() {
         <button type="button" className="wb-btn" onClick={regenerate}>New synthetic test vector</button>
       </div>
       {errors.length > 0 && (
-        <div className="wb-errors" role="alert"><strong>Not computed — input errors:</strong><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>
+        <div className="wb-errors" role="alert"><strong>Not computed, input errors:</strong><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>
       )}
       <div className="wb-stage" aria-live="polite">
         <div className="wb-stage-head">
@@ -146,7 +146,7 @@ function KeyLab() {
             <input className="wb-input wb-mono" value={expectedTag} onChange={(e) => setExpectedTag(e.target.value)} placeholder="64 hex chars" /></label>
           {expectedTag.trim() && (
             <p className="wb-verdict" role="status">
-              {expectedTag.trim().toLowerCase() === result.tag ? 'MATCH — this tag equals the computed confirmation_tag for the current inputs.' : 'MISMATCH — a conforming client MUST reject this response and install no keys (§4.5). (UI string compare only.)'}
+              {expectedTag.trim().toLowerCase() === result.tag ? 'MATCH, this tag equals the computed confirmation_tag for the current inputs.' : 'MISMATCH, a conforming client MUST reject this response and install no keys (§4.5). (UI string compare only.)'}
             </p>
           )}
         </>
@@ -200,7 +200,7 @@ function PacketLab() {
           </select></label>
         <label className="wb-field"><span className="wb-field-label">Algorithm (nonce length)</span>
           <select className="wb-input" value={alg} onChange={(e) => setAlg(e.target.value as AlgName)}>
-            <option value="aegis256x2">AEGIS-256X2 — 32 B</option><option value="chacha20poly1305">ChaCha20-Poly1305 — 12 B</option><option value="aes256gcm">AES-256-GCM — 12 B</option>
+            <option value="aegis256x2">AEGIS-256X2, 32 B</option><option value="chacha20poly1305">ChaCha20-Poly1305, 12 B</option><option value="aes256gcm">AES-256-GCM, 12 B</option>
           </select></label>
         <label className="wb-field"><span className="wb-field-label">Counter (LE64, starts at 1)</span>
           <input className="wb-input wb-mono" inputMode="numeric" value={counter} onChange={(e) => setCounter(e.target.value)} /></label>
@@ -210,7 +210,7 @@ function PacketLab() {
           <tr><th>Nonce hex</th><td className="wb-mono wb-break">{nonceInfo.hex}</td></tr>
           <tr><th>Marker byte</th><td className="wb-mono">{nonceInfo.parsed.markerLabel}</td></tr>
           <tr><th>Counter (LE64 tail)</th><td className="wb-mono">{String(nonceInfo.parsed.counter)}</td></tr>
-          <tr><th>Receiver view (§5.4)</th><td>{nonceInfo.parsed.valid ? 'Counter ≠ 0 — passes the pre-auth counter check. Prefix itself is not interpreted by receivers.' : nonceInfo.parsed.errors.join('; ')}</td></tr>
+          <tr><th>Receiver view (§5.4)</th><td>{nonceInfo.parsed.valid ? 'Counter ≠ 0, passes the pre-auth counter check. Prefix itself is not interpreted by receivers.' : nonceInfo.parsed.errors.join('; ')}</td></tr>
         </tbody></table>
       ) : <p className="wb-errors" role="alert">{nonceInfo.error}</p>}
 
@@ -220,11 +220,11 @@ function PacketLab() {
           <input className="wb-input wb-mono" value={parseHex} onChange={(e) => setParseHex(e.target.value)} placeholder="e.g. paste the hex above" /></label>
         <label className="wb-field"><span className="wb-field-label">Expected algorithm</span>
           <select className="wb-input" value={parseAlg} onChange={(e) => setParseAlg(e.target.value as AlgName)}>
-            <option value="aegis256x2">AEGIS-256X2 — 32 B</option><option value="chacha20poly1305">ChaCha20-Poly1305 — 12 B</option><option value="aes256gcm">AES-256-GCM — 12 B</option>
+            <option value="aegis256x2">AEGIS-256X2, 32 B</option><option value="chacha20poly1305">ChaCha20-Poly1305, 12 B</option><option value="aes256gcm">AES-256-GCM, 12 B</option>
           </select></label>
       </div>
       {parseInfo && ('error' in parseInfo ? <p className="wb-errors" role="alert">{parseInfo.error}</p> : (
-        <p className="wb-verdict" role="status">Length {parseInfo.len} B · marker {parseInfo.parsed.markerLabel} · counter {String(parseInfo.parsed.counter)} — {parseInfo.parsed.valid ? 'structurally valid.' : parseInfo.parsed.errors.join('; ')}</p>
+        <p className="wb-verdict" role="status">Length {parseInfo.len} B · marker {parseInfo.parsed.markerLabel} · counter {String(parseInfo.parsed.counter)}, {parseInfo.parsed.valid ? 'structurally valid.' : parseInfo.parsed.errors.join('; ')}</p>
       ))}
 
       <h4 className="wb-subhead">Replay window simulator (W = 1024, §5.5)</h4>
@@ -259,7 +259,7 @@ function FlowLab() {
 
   return (
     <div>
-      <p className="wb-intro">Two pure §5–§6 formulas: tunnel MTU negotiation and the symmetric flow hash that picks a leased UDP port. Change an input and both sides of every equation update live.</p>
+      <p className="wb-intro">Two pure §5 - §6 formulas: tunnel MTU negotiation and the symmetric flow hash that picks a leased UDP port. Change an input and both sides of every equation update live.</p>
       <h4 className="wb-subhead">MTU calculator (§6.1)</h4>
       <div className="wb-grid">
         <label className="wb-field"><span className="wb-field-label">Client link MTU: {linkMtu}</span>
@@ -267,14 +267,14 @@ function FlowLab() {
           <input className="wb-input wb-mono" type="number" value={linkMtu} onChange={(e) => setLinkMtu(Number(e.target.value))} aria-label="Client link MTU number" /></label>
         <label className="wb-field"><span className="wb-field-label">AEAD (overhead)</span>
           <select className="wb-input" value={mtuAlg} onChange={(e) => setMtuAlg(e.target.value as AlgName)}>
-            <option value="aegis256x2">AEGIS-256X2 — 48 B</option><option value="chacha20poly1305">ChaCha20-Poly1305 — 28 B</option><option value="aes256gcm">AES-256-GCM — 28 B</option>
+            <option value="aegis256x2">AEGIS-256X2, 48 B</option><option value="chacha20poly1305">ChaCha20-Poly1305, 28 B</option><option value="aes256gcm">AES-256-GCM, 28 B</option>
           </select></label>
       </div>
       <table className="wb-table"><tbody>
         <tr><th>link_mtu = min(client_link,1500) − 20 − 8 − overhead</th><td className="wb-mono">{mtu.linkMtu}</td></tr>
-        <tr><th>tunnel_mtu = min(1500−20−8−overhead, max(link_mtu,576))</th><td className="wb-mono">{mtu.tunnelMtu ?? '— (link_mtu ≤ 0)'}</td></tr>
+        <tr><th>tunnel_mtu = min(1500−20−8−overhead, max(link_mtu,576))</th><td className="wb-mono">{mtu.tunnelMtu ?? ', (link_mtu ≤ 0)'}</td></tr>
       </tbody></table>
-      <p className="wb-note">Defaults on a 1500-byte link: 1424 (AEGIS-256X2) and 1444 (others), per §6.1. Over IPv6 outer transport the spec says to reduce by a further 20 bytes — not applied here.</p>
+      <p className="wb-note">Defaults on a 1500-byte link: 1424 (AEGIS-256X2) and 1444 (others), per §6.1. Over IPv6 outer transport the spec says to reduce by a further 20 bytes, not applied here.</p>
 
       <h4 className="wb-subhead">Flow-hash port selection (§5.6)</h4>
       <div className="wb-grid-3">
@@ -286,7 +286,7 @@ function FlowLab() {
           </select></label>
         <label className="wb-field"><span className="wb-field-label">Source port</span><input className="wb-input wb-mono" type="number" value={srcPort} onChange={(e) => setSrcPort(Number(e.target.value))} /></label>
         <label className="wb-field"><span className="wb-field-label">Destination port</span><input className="wb-input wb-mono" type="number" value={dstPort} onChange={(e) => setDstPort(Number(e.target.value))} /></label>
-        <label className="wb-field"><span className="wb-field-label">Leased ports N (1–16)</span><input className="wb-input wb-mono" type="number" min={1} max={16} value={nPorts} onChange={(e) => setNPorts(Number(e.target.value))} /></label>
+        <label className="wb-field"><span className="wb-field-label">Leased ports N (1-16)</span><input className="wb-input wb-mono" type="number" min={1} max={16} value={nPorts} onChange={(e) => setNPorts(Number(e.target.value))} /></label>
       </div>
       {port.ok ? (
         <table className="wb-table"><tbody>
@@ -314,7 +314,7 @@ function MessageLab() {
   }
   return (
     <div>
-      <p className="wb-intro">Parses a <span className="wb-mono-sm">ConnectRequest</span> (§3.2) and checks each field against the spec: base64-decoded lengths (curve_key 32 B, kem_key 1568 B), <span className="wb-mono-sm">encryption_algorithm ∈ {'{0,1,2}'}</span>, protocol_version, and worker counts. Edit the JSON — e.g. shorten <span className="wb-mono-sm">curve_key</span> — and re-inspect to see the constraint fail.</p>
+      <p className="wb-intro">Parses a <span className="wb-mono-sm">ConnectRequest</span> (§3.2) and checks each field against the spec: base64-decoded lengths (curve_key 32 B, kem_key 1568 B), <span className="wb-mono-sm">encryption_algorithm ∈ {'{0,1,2}'}</span>, protocol_version, and worker counts. Edit the JSON, e.g. shorten <span className="wb-mono-sm">curve_key</span>, and re-inspect to see the constraint fail.</p>
       <label className="wb-field"><span className="wb-field-label">ConnectRequest JSON (synthetic example values)</span>
         <textarea className="wb-input wb-mono wb-code" rows={10} value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} /></label>
       <div className="wb-actions">
@@ -330,7 +330,7 @@ function MessageLab() {
             <tbody>{result.fields.map((f) => <tr key={f.field}><td className="wb-mono">{f.field}</td><td>{f.expected}</td><td className="wb-mono wb-break">{f.actual}</td><td><span className={f.ok ? 'wb-pass' : 'wb-fail'}>{f.ok ? 'OK' : 'FAIL'}</span></td></tr>)}</tbody></table></div>
         </>
       )}
-      <p className="wb-note">The example password is the literal string “EXAMPLE-ONLY” — this inspector runs entirely in your browser and the JSON is never sent anywhere.</p>
+      <p className="wb-note">The example password is the literal string “EXAMPLE-ONLY”, this inspector runs entirely in your browser and the JSON is never sent anywhere.</p>
     </div>
   )
 }
@@ -354,18 +354,18 @@ function runBench(): BenchRow[] {
   const tagA = bytesToHex(confirmationTag(deriveKeys(mkSecret('label-a'), 'aes256gcm').confirm, new Uint8Array(32).fill(4), new Uint8Array(16).fill(6)))
   const tagB = bytesToHex(confirmationTag(deriveKeys(mkSecret('label-b'), 'aes256gcm').confirm, new Uint8Array(32).fill(4), new Uint8Array(16).fill(6)))
   const rows: BenchRow[] = [
-    { name: 'MTU default — AEGIS-256X2', expected: 'tunnel_mtu 1424', actual: `tunnel_mtu ${computeMtu(1500, 'aegis256x2').tunnelMtu}`, pass: computeMtu(1500, 'aegis256x2').tunnelMtu === 1424, why: '§6.1 worked examples for a 1500-byte link.' },
-    { name: 'MTU default — AES-256-GCM', expected: 'tunnel_mtu 1444', actual: `tunnel_mtu ${computeMtu(1500, 'aes256gcm').tunnelMtu}`, pass: computeMtu(1500, 'aes256gcm').tunnelMtu === 1444, why: '28-byte overhead instead of 48.' },
+    { name: 'MTU default, AEGIS-256X2', expected: 'tunnel_mtu 1424', actual: `tunnel_mtu ${computeMtu(1500, 'aegis256x2').tunnelMtu}`, pass: computeMtu(1500, 'aegis256x2').tunnelMtu === 1424, why: '§6.1 worked examples for a 1500-byte link.' },
+    { name: 'MTU default, AES-256-GCM', expected: 'tunnel_mtu 1444', actual: `tunnel_mtu ${computeMtu(1500, 'aes256gcm').tunnelMtu}`, pass: computeMtu(1500, 'aes256gcm').tunnelMtu === 1444, why: '28-byte overhead instead of 48.' },
     { name: 'SHAKE256("") known vector', expected: '46b9dd2b…5762f', actual: `${shakeEmpty.slice(0, 8)}…${shakeEmpty.slice(-4)}`, pass: shakeEmpty === '46b9dd2b0ba88d13233b3feb743eeb243fcd52ea62b81b82b50c27646ed5762f', why: 'FIPS 202; cross-checked against Python hashlib.' },
     { name: 'HKDF direction separation', expected: 'c2s ≠ s2c', actual: bytesToHex(keys.c2s) === bytesToHex(keys.s2c) ? 'equal (bad)' : 'different', pass: bytesToHex(keys.c2s) !== bytesToHex(keys.s2c), why: '§4.4 distinct info strings per direction.' },
     { name: 'Label binds confirmation tag', expected: 'tag(label-a) ≠ tag(label-b)', actual: tagA === tagB ? 'equal (bad)' : 'different', pass: tagA !== tagB, why: '§4.3/§4.5: a label mismatch must be detectable by the client.' },
-    { name: 'Nonce length — AEGIS-256X2', expected: '32 bytes, marker 0x00 (client)', actual: `${buildNonce('client', 'aegis256x2', 1n).length} bytes`, pass: buildNonce('client', 'aegis256x2', 1n).length === ALGS.aegis256x2.nonceLen, why: '§5.1/§5.4 nonce sizes per algorithm.' },
+    { name: 'Nonce length, AEGIS-256X2', expected: '32 bytes, marker 0x00 (client)', actual: `${buildNonce('client', 'aegis256x2', 1n).length} bytes`, pass: buildNonce('client', 'aegis256x2', 1n).length === ALGS.aegis256x2.nonceLen, why: '§5.1/§5.4 nonce sizes per algorithm.' },
     { name: 'Counter 0 rejected', expected: 'invalid', actual: parseNonce(buildNonce('client', 'aes256gcm', 0n), 'aes256gcm').valid ? 'valid (bad)' : 'invalid', pass: !parseNonce(buildNonce('client', 'aes256gcm', 0n), 'aes256gcm').valid, why: '§5.4 receivers reject counter 0 before authentication.' },
-    { name: 'Replay — duplicate rejected', expected: 'second counter 1 → REJECT', actual: dup.accepted ? 'ACCEPT (bad)' : 'REJECT', pass: !dup.accepted, why: '§5.5 bitmap duplicate check.' },
-    { name: 'Replay — too-old rejected', expected: 'counter 1 at top 2000 → REJECT', actual: old.accepted ? 'ACCEPT (bad)' : 'REJECT', pass: !old.accepted, why: '§5.5 window W=1024.' },
+    { name: 'Replay, duplicate rejected', expected: 'second counter 1 → REJECT', actual: dup.accepted ? 'ACCEPT (bad)' : 'REJECT', pass: !dup.accepted, why: '§5.5 bitmap duplicate check.' },
+    { name: 'Replay, too-old rejected', expected: 'counter 1 at top 2000 → REJECT', actual: old.accepted ? 'ACCEPT (bad)' : 'REJECT', pass: !old.accepted, why: '§5.5 window W=1024.' },
     { name: 'Flow-hash symmetry', expected: 'forward index = reverse index', actual: `${flowA.index} vs ${flowB.index}`, pass: flowA.index === flowB.index, why: '§5.6 symmetric hash: replies reuse the request’s port.' },
-    { name: 'ConnectRequest — valid example', expected: '0 errors', actual: `${good.errors.length} errors`, pass: good.errors.length === 0, why: '§3.2 field formats with synthetic values of correct size.' },
-    { name: 'ConnectRequest — short curve_key rejected', expected: '≥1 error', actual: `${bad.errors.length} errors`, pass: bad.errors.length > 0, why: 'curve_key must decode to 32 bytes.' },
+    { name: 'ConnectRequest, valid example', expected: '0 errors', actual: `${good.errors.length} errors`, pass: good.errors.length === 0, why: '§3.2 field formats with synthetic values of correct size.' },
+    { name: 'ConnectRequest, short curve_key rejected', expected: '≥1 error', actual: `${bad.errors.length} errors`, pass: bad.errors.length > 0, why: 'curve_key must decode to 32 bytes.' },
   ]
   return rows
 }
@@ -375,7 +375,7 @@ function TestBench() {
   const passed = rows?.filter((r) => r.pass).length ?? 0
   return (
     <div>
-      <p className="wb-intro">Twelve scenarios executed live through the same functions as the other tabs — nothing is pre-baked. Each row shows the spec expectation, the computed result, and why it matters. A browser-side bench like this complements, and does not replace, the repository’s automated test suites.</p>
+      <p className="wb-intro">Twelve scenarios executed live through the same functions as the other tabs, nothing is pre-baked. Each row shows the spec expectation, the computed result, and why it matters. A browser-side bench like this complements, and does not replace, the repository’s automated test suites.</p>
       <div className="wb-actions">
         <button type="button" className="wb-btn primary" onClick={() => setRows(runBench())}>Run test bench</button>
         {rows && <span className="wb-summary" role="status">{passed} / {rows.length} passed</span>}

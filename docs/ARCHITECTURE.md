@@ -1,4 +1,4 @@
-# DAUSOS OBSERVATORY — Stage 2 Architecture & UI Design (Draft)
+# DAUSOS OBSERVATORY, Stage 2 Architecture & UI Design (Draft)
 
 **Status:** Draft design (no runtime code yet). Based on Stage 1 feasibility findings.
 
@@ -40,19 +40,19 @@
 
 ## 3. Backend modules (proposed)
 
-- `app/main.py` — FastAPI app, CORS for local dev, static mount for built UI.
-- `app/api/` — routers: `overview`, `protocol`, `traffic`, `crypto`, `tunnel`, `benchmarks`, `security`, `reports`, `settings`.
-- `app/core/config.py` — settings (data dir, capture dir, tool paths, demo mode, auth token for local API).
-- `app/core/models.py` — Pydantic schemas (typed, explicit units).
-- `app/core/storage.py` — SQLite (SQLModel/SQLAlchemy) for experiments, captures, findings, reports.
-- `app/collectors/system.py` — psutil CPU/mem/net counters (no privileges).
-- `app/collectors/interfaces.py` — interface list/status, TUN detection (platform-specific adapters).
-- `app/collectors/capture.py` — Scapy sniff (privileged) or tshark subprocess; writes PCAP; emits aggregated stats; never stores payload bytes by default.
-- `app/collectors/pcap.py` — PCAP/PCAPNG import + analysis (scapy/tshark).
-- `app/collectors/dausos_bridge.py` — optional: parse dausos-cli logs / integrate client events when available; clearly "unavailable" otherwise.
-- `app/services/benchmark.py` — orchestrates repeated runs; stores raw samples + summary stats (mean/median/stddev). No fabricated defaults.
-- `app/services/security.py` — config/cert inspection, DNS/IPv6 leak checks, routing checks; destructive/system-changing actions gated by explicit confirmation flag.
-- `app/services/reports.py` — CSV/PDF export (ReportLab/WeasyPrint or simple PDF) with methodology + environment metadata.
+- `app/main.py`, FastAPI app, CORS for local dev, static mount for built UI.
+- `app/api/`, routers: `overview`, `protocol`, `traffic`, `crypto`, `tunnel`, `benchmarks`, `security`, `reports`, `settings`.
+- `app/core/config.py`, settings (data dir, capture dir, tool paths, demo mode, auth token for local API).
+- `app/core/models.py`, Pydantic schemas (typed, explicit units).
+- `app/core/storage.py`, SQLite (SQLModel/SQLAlchemy) for experiments, captures, findings, reports.
+- `app/collectors/system.py`, psutil CPU/mem/net counters (no privileges).
+- `app/collectors/interfaces.py`, interface list/status, TUN detection (platform-specific adapters).
+- `app/collectors/capture.py`, Scapy sniff (privileged) or tshark subprocess; writes PCAP; emits aggregated stats; never stores payload bytes by default.
+- `app/collectors/pcap.py`, PCAP/PCAPNG import + analysis (scapy/tshark).
+- `app/collectors/dausos_bridge.py`, optional: parse dausos-cli logs / integrate client events when available; clearly "unavailable" otherwise.
+- `app/services/benchmark.py`, orchestrates repeated runs; stores raw samples + summary stats (mean/median/stddev). No fabricated defaults.
+- `app/services/security.py`, config/cert inspection, DNS/IPv6 leak checks, routing checks; destructive/system-changing actions gated by explicit confirmation flag.
+- `app/services/reports.py`, CSV/PDF export (ReportLab/WeasyPrint or simple PDF) with methodology + environment metadata.
 
 ## 4. Data model (SQLite, initial)
 
@@ -66,15 +66,15 @@
 
 Global shell: left nav + top status bar (mode: LIVE / DEMO / DISCONNECTED, active interface, capture state). Dark SOC theme.
 
-1. **Overview Dashboard** — cards: tunnel status (unknown/disconnected/connected), active interface, throughput, packets captured, latency, CPU/mem, recent events. Empty/disconnected states explicit.
-2. **Protocol Explorer** — interactive diagrams (control plane, data plane, handshake/key schedule, rekey, roaming). Each panel labeled: "Spec-documented (Dausos v1.0)" vs "Implementation note (source)".
-3. **Traffic Monitor** — interface selector, start/stop capture, PCAP/PCAPNG import, charts (throughput, packet size hist, protocol/UDP stats), table (metadata only). Privilege warning.
-4. **Cryptography Explorer** — algorithm cards (ML-KEM-1024, X25519, ML-DSA-87, SHAKE256, HKDF-SHA256, AEGIS/ChaCha20-Poly1305/AES-GCM), key schedule visualization, transcript binding. "Experimental local crypto micro-benchmark" panel (separate, labeled).
-5. **Tunnel Monitor** — interface/address/MTU/routes/DNS/endpoints/reconnect events. Read-only by default.
-6. **Benchmark Laboratory** — scenario builder (target, duration, repeats, tool), run history, charts with mean/median/stddev. Dausos/WireGuard/OpenVPN profiles only when detected/configured.
-7. **Security Assessment** — checks list with pass/warn/fail/unknown + evidence; explicit "authorized environment" confirmation. No public attack features.
-8. **Research Reports** — select run/capture, export PDF/CSV, include methodology/environment.
-9. **Settings** — tool paths (tshark, dausos-cli), data dir, demo mode toggle, privilege/capture options, redaction defaults.
+1. **Overview Dashboard**, cards: tunnel status (unknown/disconnected/connected), active interface, throughput, packets captured, latency, CPU/mem, recent events. Empty/disconnected states explicit.
+2. **Protocol Explorer**, interactive diagrams (control plane, data plane, handshake/key schedule, rekey, roaming). Each panel labeled: "Spec-documented (Dausos v1.0)" vs "Implementation note (source)".
+3. **Traffic Monitor**, interface selector, start/stop capture, PCAP/PCAPNG import, charts (throughput, packet size hist, protocol/UDP stats), table (metadata only). Privilege warning.
+4. **Cryptography Explorer**, algorithm cards (ML-KEM-1024, X25519, ML-DSA-87, SHAKE256, HKDF-SHA256, AEGIS/ChaCha20-Poly1305/AES-GCM), key schedule visualization, transcript binding. "Experimental local crypto micro-benchmark" panel (separate, labeled).
+5. **Tunnel Monitor**, interface/address/MTU/routes/DNS/endpoints/reconnect events. Read-only by default.
+6. **Benchmark Laboratory**, scenario builder (target, duration, repeats, tool), run history, charts with mean/median/stddev. Dausos/WireGuard/OpenVPN profiles only when detected/configured.
+7. **Security Assessment**, checks list with pass/warn/fail/unknown + evidence; explicit "authorized environment" confirmation. No public attack features.
+8. **Research Reports**, select run/capture, export PDF/CSV, include methodology/environment.
+9. **Settings**, tool paths (tshark, dausos-cli), data dir, demo mode toggle, privilege/capture options, redaction defaults.
 
 ## 6. Visual system
 
