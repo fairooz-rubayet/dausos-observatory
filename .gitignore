@@ -3,7 +3,7 @@
 .venv/
 venv/
 .env
-data/
+/backend/data/
 *.db
 node_modules/
 dist/
@@ -26,3 +26,4 @@ build/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
