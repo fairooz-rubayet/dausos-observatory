@@ -21,6 +21,7 @@ function filterItems(items: SpecItem[], q: string) {
 function Head({ n, label, title, em, lead }: { n: string; label: string; title: string; em?: string; lead?: string }) {
   return (
     <div className="sec-head">
+      <span className="sec-dwg" aria-hidden="true">DWG DAU-{n} · REV 1.0</span>
       <p className="eyebrow"><span className="eyebrow-line" />{n} / {label}</p>
       <h2 className="sec-title">{title}{em ? <><br /><em>{em}</em></> : null}</h2>
       {lead && <p className="sec-lead">{lead}</p>}
@@ -178,6 +179,9 @@ export default function App() {
                 <div className="status-row"><span className="status-key">Connections made</span><span className="status-val">None — this page is offline</span></div>
               </div>
             </div>
+          </div>
+          <div className="hero-ruler wrap" aria-hidden="true">
+            <span>00</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span>
           </div>
         </section>
 
