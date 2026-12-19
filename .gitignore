@@ -1,4 +1,4 @@
-__pycache__/
+﻿__pycache__/
 *.pyc
 .venv/
 venv/
@@ -13,3 +13,16 @@ dist/
 
 *.tsbuildinfo
 .vite/
+
+# Rust
+target/
+
+# Python packaging
+*.egg-info/
+.eggs/
+build/
+
+# Test caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

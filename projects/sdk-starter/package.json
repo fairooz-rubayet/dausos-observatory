@@ -1,0 +1,16 @@
+{
+  "name": "dausos-sdk-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed Dausos integration starter examples (DAUSOS ECOSYSTEM).",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "high-latency-loss",
+  "latency_ms": 120,
+  "jitter_ms": 30,
+  "loss_rate": 0.05,
+  "bandwidth_kbps": 5000
+}
