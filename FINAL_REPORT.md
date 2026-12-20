@@ -1,250 +1,224 @@
-# FINAL_REPORT.md, DAUSOS ECOSYSTEM
+# FINAL_REPORT.md — QuantumGuard
 
-## Executive summary
+Date: 2026-12-19
+Workspace: `C:\Users\Sam\dausos-observatory` (branch `master`, existing git repo)
 
-The repository was audited and transformed from a single MVP (Dausos Observatory) into a **DAUSOS ECOSYSTEM monorepo** with 10 clearly separated projects, ecosystem documentation, security/threat-model docs, and GitHub CI/templates. The work was done locally without publishing, without creating a remote repo, without pushing, and without overwriting Git history.
+## 1. Product summary
 
-**Not performed (intentional/safety):** auto-publishing to GitHub, creating a remote repo, pushing commits, or shutting down the machine. The mission explicitly forbids auto-publish/push; the user also requested shutdown after publish, shutdown was **not** executed.
+**QuantumGuard** is an independent, open-source VPN security analysis and post-quantum tunnel management platform (local-first).
 
----
+It helps users:
+- detect an active VPN/tunnel connection (read-only local evidence)
+- see provider/protocol hints with confidence and evidence
+- get an evidence-based post-quantum assessment (VERIFIED / NOT DETECTED / UNKNOWN)
+- detect official Dausos client presence and validate Dausos config structure locally
+- view network diagnostics (interfaces/routes/DNS) and a local security event log
+- export/view results via the existing reporting endpoints
 
-## Phase results
+QuantumGuard is **not affiliated with or endorsed by Surfshark**. "Dausos" is a trademark of Surfshark Holding B.V.
 
-### Phase 1, Audit & implementation plan ✅
-- Inspected the full repo (`C:\Users\Sam\dausos-observatory`, git repo, `master`, 1 existing commit).
-- Reviewed existing backend/frontend/docs and identified gaps (missing 9 projects, missing ecosystem docs/CI/license/tests, protocol summary simplifications, no cert/doctor tools).
-- Verified Dausos protocol facts against official sources:
-  - https://github.com/surfshark/dausos (SPECIFICATION.md v1.0, protocol v1)
-  - https://github.com/surfshark/dausos-crypto / -core / -client / -cli / -server (repos inspected via web metadata/source refs)
-  - https://github.com/surfshark/dausos/blob/main/PATENTS.md
-- Created `IMPLEMENTATION_PLAN.md`.
+## 2. What was actually implemented in this pass
 
-### Phase 2, Shared architecture & hygiene ✅
-- Added ecosystem docs: `README.md` (rewritten), `LICENSE` (Apache-2.0), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` (expanded), `ARCHITECTURE.md`, `THREAT_MODEL.md`, `CHANGELOG.md`, `.editorconfig`.
-- Kept existing `backend/`, `frontend/`, `docs/` intact as Observatory (Project 9).
+### Backend (FastAPI, Python) — real working code
+- `backend/app/services/vpn_detection.py`
+  - Read-only Windows detection using PowerShell (`Get-NetAdapter`, `Get-NetIPAddress`, `Get-NetRoute`, `Get-DnsClientServerAddress`, `Get-VpnConnection`, `Get-Process`) with fixed commands (no user input interpolation).
+  - Heuristic tunnel/provider classification with evidence + confidence + limitations.
+  - Returns structured result: status, primary detection, detected tunnels, processes, routes, DNS, interfaces.
+- `backend/app/services/security_assessment.py`
+  - Evidence-based assessment model (`VERIFIED` / `NOT DETECTED` / `UNKNOWN` / `UNSUPPORTED` / `ERROR`).
+  - Explicit separation: config/capability vs negotiated handshake evidence.
+  - Third-party VPNs (e.g. Proton) default to **UNKNOWN** for PQ negotiation (honest). Dausos is only **VERIFIED** when local client+config evidence exists.
+- `backend/app/services/dausos_integration.py`
+  - Real local detection of Dausos binaries on PATH/common locations.
+  - Real version probe (`--version` / `version`) when binary exists.
+  - Local config structural validation (JSON shape/sensitive-field warnings). No config stored/transmitted.
+- `backend/app/services/events.py`
+  - SQLite-backed local security event log (`backend/data/quantumguard.db`).
+  - Redacts sensitive keys (`password/token/secret/private_key/credential/api_key`).
+- `backend/app/api/vpn.py` — `GET /api/vpn/status`
+- `backend/app/api/assessment.py` — `GET /api/assessment/security`
+- `backend/app/api/dausos.py` — `GET /api/dausos/status`, `POST /api/dausos/validate-config`
+- `backend/app/api/diagnostics.py` — `GET /api/diagnostics/network`, `GET /api/diagnostics/public-ip?explicit=true` (explicit external request only when `explicit=true`)
+- `backend/app/api/events.py` — `GET /api/events`, `POST /api/events/test`
+- `backend/app/main.py` wired to QuantumGuard name/version and new routers; events DB initialized on startup.
 
-### Phase 3, Protocol Explorer (Project 1) ✅
-- Created standalone Vite + React + TypeScript app in `projects/protocol-explorer/`.
-- Includes: overview, control-plane/data-plane/crypto/session sections, architecture diagram (illustrative), searchable glossary, illustrative step-through simulation (labeled), responsive/security-themed UI, spec-source references.
-- Distinguishes actual protocol behavior (spec-sourced) from illustrative simulation.
-- Tests: Vitest + Testing Library. Build: production build succeeds.
+### Frontend (Vite + React + TS) — real working build
+- Rebranded to **QuantumGuard** (header/nav/footer/title).
+- New/updated pages wired to real APIs:
+  - `Overview` — live VPN status + PQ assessment + recent events
+  - `VPN Connections` — real scan results, evidence, confidence, limitations
+  - `Security Analysis` — evidence-based PQ assessment (UNKNOWN shown honestly)
+  - `Dausos Tunnel` — real local binary detection + config validation (no fake connect)
+  - `Network Diagnostics` — routes/DNS/interfaces + explicit public-IP check button
+  - `Security Events` — local event log
+  - `About / Docs` — honest scope/limits/attribution
+- Existing pages (Reports/Settings/Protocol Explorer etc.) remain in repo.
 
-### Phase 4, CertGuard (Project 2) ✅
-- Created Python package/CLI in `projects/certguard/`.
-- Commands: `inspect`, `fingerprint`, `verify-pin --sha256`, `verify-chain --ca-bundle`.
-- Features: PEM/DER parsing, metadata, validity, SHA-256 DER fingerprint, pin verification, basic chain verification against provided CA bundle only, JSON/human output, safe errors.
-- Security: no private key handling, no network calls, local files only, 2 MiB limit.
-- Tests: pytest with generated cert fixtures (valid/expired/wrong CA/malformed/CLI).
+### Docs (real)
+- `docs/REPOSITORY_AUDIT.md` — actual repo audit, gaps, migration plan.
+- `docs/DAUSOS_SOURCE_REVIEW.md` — verified official Surfshark Dausos sources, licenses, protocol facts, constraints.
 
-### Phase 5, Dausos Doctor (Project 3) ✅
-- Created Rust CLI in `projects/dausos-doctor/` (std-only, no external deps for portability).
-- Commands: `check [--json]`, `version [--json]`, `config validate <path> [--json]`.
-- Features: env/dependency checks, redacted sensitive env handling, config validation (TOML basic), read-only diagnostics, exit codes.
-- Code compiles (`cargo check` passes). Tests are included.
+## 3. Dausos integration (verified sources / actual status)
 
-### Phase 6, Remaining 7 projects ✅
-- **Benchmark Lab** (`projects/benchmark-lab/`, Python): reproducible local command benchmark runner, env metadata, JSON/CSV export.
-- **PacketScope** (`projects/packetscope/`, Python): stdlib PCAP parser for metadata/flow summary, IP redaction default, pcapng limitation reported.
-- **SDK Starter** (`projects/sdk-starter/`, TypeScript): typed interfaces + mock adapter + example; explicitly no real Dausos connection.
-- **SupplyChain Watch** (`projects/supplychain-watch/`, Python): local manifest scan (package.json/requirements/pyproject/Cargo), dep inventory, manifest SHA-256.
-- **Network Sandbox** (`projects/network-sandbox/`, Python): declarative JSON profiles and deterministic latency/loss/jitter simulation (no system network changes).
-- **Observatory** (`backend/` + `frontend/`, existing): preserved and documented; backend smoke import passes.
-- **Trust Ledger** (`projects/trust-ledger/`, Python): local hash-verified release/advisory/audit/note ledger with tamper detection and artifact hash verification.
+Verified official sources (inspected 2026-12-19):
+- Spec/governance: https://github.com/surfshark/dausos (CC-BY-4.0, spec v1.0 / protocol v1, API snapshot showed default branch `main`, created 2026-12-14T10:40:27Z, updated 2026-12-19T09:20:15Z)
+- Code repos listed by official README (Apache-2.0): `dausos-crypto`, `dausos-core` (inspected), `dausos-client`, `dausos-cli`, `dausos-server`, `dausos-windows-kernel`, `dausos-ci`.
+- Upstream release line: tagged on same line starting at `v1.1.0` (per official README).
 
-### Phase 7, Security hardening ✅
-- SECURITY.md, THREAT_MODEL.md added/expanded.
-- Honest claims: no audit claim, no Surfshark endorsement, no fake Dausos compatibility.
-- No custom crypto, no hidden telemetry/network calls in new tools.
-- Safe input handling and redaction patterns in tools.
+Integration status in this build:
+- **Implemented:** local binary/config detection, version probe, config structural validation, honest status reporting.
+- **Not implemented / not possible to verify here:** live Dausos tunnel connect/disconnect (no official Dausos binary installed on this machine; no user-authorized server). No fake connection.
+- **Server deployment:** not executed. Requires user-controlled Linux VPS + official `dausos-server` + explicit confirmation. Only safe workflow/docs can be provided without credentials.
 
-### Phase 8, Testing & CI ✅
-- Added `.github/workflows/ci.yml` (Python matrix, observatory backend/frontend, protocol-explorer, sdk-starter, Rust fmt/clippy/test).
-- Added Dependabot config and issue/PR templates.
-- Ran local tests/builds (see results below).
+## 4. VPN detection (what works)
 
-### Phase 9, Docs & GitHub readiness ✅
-- Per-project READMEs added.
-- CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, ARCHITECTURE, THREAT_MODEL present.
-- Publication commands provided below.
+- Windows read-only detection works (verified by live smoke run on this machine).
+- Detects: network adapters, IPs, default routes, DNS servers, Windows VPN connections, running VPN-related processes (heuristic list), tunnel-like interfaces.
+- Confidence model: high/medium/low with evidence.
+- Live smoke result on this machine: `GET /api/vpn/status` returned `CONNECTED` (real local detection). The assessment correctly returned PQ `UNKNOWN` (no negotiation proof).
 
----
+Limitations: heuristic; cannot prove third-party negotiated crypto; no credentials/traffic inspection.
 
-## Implemented features (by project)
+## 5. Post-quantum analysis (honesty model)
 
-| Project | Key implemented features |
-|---|---|
-| 1. Protocol Explorer | Spec-sourced sections (control/data/crypto/session), glossary search, architecture diagram, illustrative simulation, responsive UI, tests, production build |
-| 2. CertGuard | `inspect`, `fingerprint`, `verify-pin`, `verify-chain`, PEM/DER, JSON/human output, safe errors, tests |
-| 3. Dausos Doctor | `check --json`, `version`, `config validate`, redaction, read-only checks, exit codes, unit tests |
-| 4. Benchmark Lab | command benchmark runs, stats, env metadata, JSON/CSV export, tests |
-| 5. PacketScope | pcap metadata/flow summary, redaction, JSON output, tests |
-| 6. SDK Starter | typed interfaces, mock adapter, example, tests, typecheck |
-| 7. SupplyChain Watch | manifest scan, dep inventory, SHA-256 manifest hashes, JSON report, tests |
-| 8. Network Sandbox | JSON profiles, deterministic simulation, loss/delay stats, tests |
-| 9. Observatory | preserved existing MVP; backend smoke import OK |
-| 10. Trust Ledger | add/list/verify ledger entries, record hash tamper detection, artifact hash verify, tests |
+- Statuses: **VERIFIED / NOT DETECTED / UNKNOWN / UNSUPPORTED / ERROR**.
+- "UNKNOWN" is used when negotiation evidence is unavailable (default for third-party VPNs). This is intentional.
+- Dausos PQ capability is spec-sourced (X25519+ML-KEM-1024, ML-DSA-87 cert chain, TLS1.3 hybrid) but a live session is only "verified" with local controlled evidence.
 
----
+## 6. Networking
 
-## Changed / created files (high level)
+- Implemented (read-only): interface/route/DNS inspection, VPN process heuristics, public-IP check (explicit opt-in, external HTTPS request).
+- Not implemented: route/DNS/firewall modification, kill switch, auto-connect, privileged tunnel control. These require explicit confirmation + rollback verification and were not safely executable without a real Dausos client/server setup.
 
-### Created (ecosystem)
-- `IMPLEMENTATION_PLAN.md`, `FINAL_REPORT.md`
-- `LICENSE`, `README.md` (rewritten), `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` (rewritten), `ARCHITECTURE.md`, `THREAT_MODEL.md`, `CHANGELOG.md`, `.editorconfig`
-- `.github/workflows/ci.yml`, `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/bug_report.md`, `.github/ISSUE_TEMPLATE/feature_request.md`
+## 7. Security
 
-### Created (projects)
-- `projects/protocol-explorer/`, Vite/React/TS app (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/*`, `tests/*`, `README.md`)
-- `projects/certguard/`, Python package (`pyproject.toml`, `certguard/*`, `tests/*`, `README.md`)
-- `projects/dausos-doctor/`, Rust CLI (`Cargo.toml`, `src/main.rs`, `README.md`)
-- `projects/benchmark-lab/`, Python package + tests + README
-- `projects/packetscope/`, Python package + tests + README
-- `projects/sdk-starter/`, TS package + tests + example + README
-- `projects/supplychain-watch/`, Python package + tests + README
-- `projects/network-sandbox/`, Python package + scenario + tests + README
-- `projects/trust-ledger/`, Python package + tests + README
-- `projects/observatory/README.md`
+- Localhost CORS only; no credentials/private keys collected; config validation does not persist content.
+- Events redact sensitive keys.
+- No custom crypto. CertGuard uses `cryptography`.
+- Public IP check is explicit (no hidden network calls).
+- Remaining risk: sensitive operations still need stronger local authZ/token for multi-user/multi-process scenarios; privileged network-change workflow not yet implemented (by design).
 
-### Modified
-- `README.md` (ecosystem monorepo README)
-- `SECURITY.md` (ecosystem security policy)
+## 8. Tests executed (actual)
 
-### Not modified (intentionally preserved)
-- `backend/*` source behavior
-- `frontend/*` source behavior
-- `docs/*`
-- `.gitignore` (already adequate)
-- Git history (no commits rewritten)
+Backend (venv Python, Windows):
+- Command: `cd backend; .\.venv\Scripts\python.exe -m pytest -q tests/test_quantumguard.py`
+- Result: **8 passed** (includes real local `detect_vpn()` run)
 
----
+- Command: `cd backend; .\.venv\Scripts\python.exe -m pytest -q`
+- Result: **8 passed** (only these tests collected)
 
-## Test / build results
+Backend smoke (real local calls):
+- Command: `cd backend; .\.venv\Scripts\python.exe _tmp_smoke2.py` (direct function smoke; removed after)
+- Result: `vpn CONNECTED`, `assessment UNKNOWN`, `dausos_installed False`, `diag CONNECTED`, `events 3`
 
-### Passed ✅
-- **CertGuard (pytest):** `10 passed` (Python 3.12.10, Windows)
-- **Benchmark Lab (pytest):** `2 passed`
-- **PacketScope (pytest):** `2 passed`
-- **SupplyChain Watch (pytest):** `1 passed`
-- **Network Sandbox (pytest):** `2 passed`
-- **Trust Ledger (pytest):** `2 passed`
-- **Protocol Explorer (Vitest):** `2 passed`
-- **Protocol Explorer (typecheck):** passed (`tsc -b`)
-- **Protocol Explorer (build):** passed (`vite build`)
-- **SDK Starter (Vitest):** `3 passed`
-- **SDK Starter (typecheck):** passed
-- **Observatory backend smoke import:** `from app.main import app` OK
-- **Dausos Doctor (cargo check):** passed (`Finished dev profile`)
+Frontend build:
+- Command: `cd frontend; npm run build`
+- Result: **PASS** (`tsc -b && vite build`, built successfully)
 
-### Not fully executed (environment limitation) ⚠️
-- **Dausos Doctor (cargo test / run / clippy link-time build):** could not link on this machine. `rustc/cargo` are installed, but MSVC Build Tools linker (`link.exe`) is unavailable and the installed MinGW is 32-bit/old (gcc 6.3.0) incompatible with Rust's windows-gnu targets. **Source compiles with `cargo check`.** On a standard Rust environment with a working linker (MSVC Build Tools or compatible mingw-w64), run: `cargo fmt --check && cargo clippy, -D warnings && cargo test`.
+Not run: full CI matrix, Rust tests, e2e browser tests, live Dausos tunnel tests (no binaries/server).
 
-### Not executed (would require additional setup/time) ⚠️
-- Full `npm ci/build` for existing Observatory frontend (deps already present in repo but not revalidated in this run).
-- Python `ruff`/`mypy` across all projects (ruff not installed in the existing venv except where CI would install it).
-- Dependency/secret scanning tools beyond code-level review (CI workflow includes the intended commands).
+## 9. Build
 
----
+- Frontend production build: PASS (see above).
+- Backend imports: PASS (`from app.main import app`).
 
-## Security results / notes
+## 10. Platform support
 
-- No custom cryptographic primitives implemented.
-- No private keys printed or stored by CertGuard.
-- No undisclosed network requests in new tools.
-- Sensitive env vars are redacted by Dausos Doctor.
-- Network Sandbox simulates only; no OS network config changes.
-- PacketScope parses local captures only; no decryption.
-- Protocol Explorer clearly labels illustrative simulation vs spec-sourced facts.
-- Upstream patent/trademark notices are referenced.
-- No independent security audit claimed.
+- **Tested:** Windows (local machine) — VPN detection, assessment, API, frontend build.
+- **Expected but not fully tested here:** Linux/macOS detection paths are limited (Windows PowerShell path implemented; non-Windows returns empty/limited). Linux support needs platform adapter expansion + tests.
 
-Known security-adjacent limitation: CertGuard's chain verification is basic and depends on `cryptography` support for certificate algorithms; ML-DSA X.509 verification is not claimed unless supported by the installed library.
+## 11. Limitations / blockers
 
----
+- No official Dausos client/server binaries installed; cannot verify live tunnel connect/disconnect in this environment.
+- No authorized remote VPS provided; cannot perform real server deployment.
+- Third-party VPN negotiated-PQ verification is not observable from OS state alone; reported as UNKNOWN (by design).
+- Privileged network mutation/rollback (routes/DNS/firewall/kill switch) not implemented to avoid unsafe behavior without full test harness.
+- Frontend has some legacy pages from the previous "Observatory" concept; main QuantumGuard pages are functional.
 
-## Upstream Dausos compatibility status
+## 12. Release readiness
 
-**Verified against official spec (documentation-level):**
-- Dausos v1.0 / protocol v1 concepts: control plane TLS 1.3 + `SecP384r1MLKEM1024`, ML-DSA-87 cert chain (leaf+intermediate) against configured roots, endpoints `/connect /rekey /disconnect /check`, UDP data plane, AEADs (AEGIS-256X2/ChaCha20-Poly1305/AES-256-GCM), nonce format, replay window >=1024, hybrid X25519+ML-KEM-1024, SHAKE256 transcript-bound secret, HKDF-SHA256 derived keys, HMAC-SHA256 confirmation tag, session /31/ports/rekey/roaming/keepalive.
+- **Experimental / local demo:** YES (honest, working local analysis + UI + tests).
+- **Public beta:** NOT YET (needs Linux adapter completion, stronger local authZ for privileged ops, more tests, real Dausos client integration tests, security review).
+- **Stable / production-ready:** NO. Requires independent security review and real-world tunnel integration testing.
 
-**Not implemented / not claimed:**
-- No real Dausos client/server integration.
-- No ML-KEM/ML-DSA cryptographic protocol implementation.
-- No live tunnel establishment.
-- No encrypted traffic decryption.
-- No interoperability certification.
+## 13. Files changed/added (this pass)
 
----
+Added:
+- `docs/REPOSITORY_AUDIT.md`
+- `docs/DAUSOS_SOURCE_REVIEW.md`
+- `backend/app/services/vpn_detection.py`
+- `backend/app/services/security_assessment.py`
+- `backend/app/services/dausos_integration.py`
+- `backend/app/services/events.py`
+- `backend/app/api/vpn.py`
+- `backend/app/api/assessment.py`
+- `backend/app/api/dausos.py`
+- `backend/app/api/diagnostics.py`
+- `backend/app/api/events.py`
+- `backend/tests/test_quantumguard.py`
+- `frontend/src/pages/VpnConnections.tsx`
+- `frontend/src/pages/SecurityAnalysis.tsx`
+- `frontend/src/pages/DausosTunnel.tsx`
+- `frontend/src/pages/NetworkDiagnostics.tsx`
+- `frontend/src/pages/SecurityEvents.tsx`
+- `frontend/src/pages/About.tsx`
 
-## Remaining limitations
+Modified:
+- `backend/app/main.py` (QuantumGuard branding + routers + events init)
+- `frontend/src/App.tsx` (QuantumGuard nav/branding)
+- `frontend/src/pages/Overview.tsx` (real QuantumGuard overview)
+- `frontend/index.html` (title)
+- `FINAL_REPORT.md` (this report)
 
-1. Dausos Doctor tests not executed locally due missing linker (code compiles via `cargo check`).
-2. Observatory frontend not rebuilt in this run (existing node_modules present).
-3. CertGuard chain verification is basic (direct issuer/trust-anchor match) and does not replace full path validation for complex chains.
-4. PacketScope supports classic pcap parsing; pcapng is detected but not fully parsed by stdlib parser.
-5. SupplyChain Watch reports licenses as "unknown (not resolved)" (no registry lookup).
-6. SDK Starter is a mock/interface layer only.
-7. No real Dausos network integration by design/scope.
+No remote publish. No history rewrite. No destructive deletion of existing projects. 
+## 14. Phase 1/2 validation addendum (actual)
 
----
+- Phase 1 validation report: docs/PHASE_1_VALIDATION_REPORT.md (**PASS WITH LIMITATIONS**).
+- Phase 2 report: docs/PHASE_2_REPORT.md (**PARTIAL / BLOCKED FOR LIVE CONNECTIVITY**).
+- Backend tests re-run: pytest -v → 15 passed. compileall app → pass.
+- API smoke: vpn/assessment/dausos/diagnostics/events/openapi all returned 200; live observed pq_status=UNKNOWN, dausos_installed=False.
+- Frontend build: PASS.
+- Dausos live connect/server deploy: not executed (no official binaries, no go, no authorized server). No fake connection.
 
-## GitHub publication checklist
+## 15. Phase 3 addendum (actual)
 
-- [x] README is professional and honest
-- [x] LICENSE present (Apache-2.0)
-- [x] SECURITY.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md present
-- [x] CI workflow present
-- [x] Issue/PR templates present
-- [x] Dependabot present
-- [x] No secrets committed intentionally (review before publish)
-- [x] No venv/node_modules/dist committed (gitignore covers them)
-- [x] Tests pass locally for Python/TS projects (see results)
-- [ ] Run Rust tests on a machine with a working linker
-- [ ] Review `git status` for any accidental local files
-- [ ] Create GitHub repo manually (do not auto-create)
-- [ ] Push after human review
+- Phase 3A/3B/3D reports created: docs/PHASE_3A_SOURCE_AND_BUILD_AUDIT.md, docs/PHASE_3B_SELF_HOSTED_SERVER_DESIGN.md, docs/PHASE_3D_FREE_HOSTING_RESEARCH.md.
+- Phase 3 report: docs/PHASE_3_REPORT.md (**PASS WITH LIMITATIONS**).
+- Official server/client sources verified (commits/licenses recorded). Self-hosted server path confirmed feasible without Surfshark account (per official docs).
+- Not built/run: no Go, no Docker, no WSL distro, no Linux VM/VPS, no signed Windows driver. No private server started, no real client connection, no PQ handshake verified.
+- Safe code added: server config/auth validators + API endpoints + tests. Backend tests: **21 passed**. Compileall: PASS.
+- No network/privileged actions performed.
 
----
+## 16. Phase 4 addendum (actual)
 
-## Exact safe publication commands (do NOT run automatically)
+- Phase 4 report: docs/PHASE_4_BUILD_REPORT.md.
+- WSL2 Ubuntu deps installed (authorized) + official Go 1.27.5 linux/amd64 installed (SHA256 verified).
+- Official dausos-server built (commit ef2dd9598dad97b0dfd3987f9be5106c576510cc, SHA256 21a73e88dde0f940413dd19aeb7311a71dc1b1f9a5aa7163fcf824b8af3076b6).
+- Official dausos-cli built (commit 0c555a78f8e952eb99c2cebaae1cfce9848e6402, SHA256 355a2b5cc1cd0b60d93f7aa8e81e2912b7785b59e46e2998d59dc7d2435652c8).
+- Artifacts copied to uild/dausos/ (gitignored). No server started, no client connected, no tunnel, no PQ handshake.
+- Backend tests: 21 passed. Compileall: PASS.
 
-> Run these only after reviewing `git status` and the diff. This does **not** create a remote repo or force-push.
+## 17. Phase 5 addendum (actual - server test only)
 
-```powershell
-# 1) Review what will be published
-cd C:\Users\Sam\dausos-observatory
-git status
-git diff --stat
+- Phase 5 report: docs/PHASE_5_SERVER_TEST_REPORT.md (**PASS WITH LIMITATIONS**).
+- Authorized local server start executed in WSL2 (root). Server PID started, listened on 127.0.0.1:10000 only.
+- HTTPS /check 200 not retrieved because test OpenSSL lacked SecP384r1MLKEM1024; server logs show PQ key-exchange enforcement (
+o key exchanges supported by both client and server). This is real evidence of PQ-only TLS policy.
+- Server stopped cleanly (SIGTERM), no listener, no process.
+- No client started, no tunnel, no TUN, no routes/DNS/firewall/forwarding changes, no Windows/Proton changes.
 
-# 2) (Optional) run tests before commit
-# Python
-cd projects/certguard; ..\..\backend\.venv\Scripts\python.exe -m pytest -q; cd ../..
-# TS
-cd projects/protocol-explorer; npm test; npm run build; cd ../..
-cd projects/sdk-starter; npm test; npm run typecheck; cd ../..
-# Rust (on a machine with proper linker)
-cd projects/dausos-doctor; cargo fmt --check; cargo clippy, -D warnings; cargo test; cd ../..
+## 18. Phase 7 addendum (VM isolation plan only)
 
-# 3) Create a NEW commit (does not rewrite history)
-cd C:\Users\Sam\dausos-observatory
-git add -A
-git commit -m "feat: build DAUSOS ECOSYSTEM monorepo (10 projects, docs, CI)"
+- Phase 7 plan created: docs/PHASE_7_VM_ISOLATION_PLAN.md (**PLAN ONLY**).
+- No VM created, no hypervisor installed, no client/server started, no TUN/routes/DNS/firewall changes, no Windows/Proton changes.
+- VM tools on host: none detected (VBoxManage/vmware/vmrun/qemu/multipass/virt-install missing). Hyper-V not verified.
+- Correct verified commits for future test: server ef2dd9598dad97b0dfd3987f9be5106c576510cc, cli  c555a78f8e952eb99c2cebaae1cfce9848e6402.
+- Next owner actions: install VM hypervisor manually, create disposable Ubuntu 24.04 VM, then give explicit authorization gates (AUTHORIZE VM BUILD / AUTHORIZE VM SERVER START / AUTHORIZE VM CLIENT CONNECT TEST).
 
-# 4) Create an empty GitHub repo manually in the GitHub UI (no README/license auto-init)
-#    Then connect the remote (replace <YOU>/<REPO>):
-git remote add origin https://github.com/<YOU>/<REPO>.git
+## 19. Phase 8A addendum (development hardening, no live tunnel)
 
-# 5) Push existing branch safely
-git push -u origin master
-
-# 6) (Optional) tag a release after review
-git tag -a v0.1.0 -m "DAUSOS ECOSYSTEM v0.1.0"
-git push origin v0.1.0
-```
-
-If your default branch is `main` locally, replace `master` with `main`. Do **not** use `--force`.
-
----
-
-## Final note
-
-This delivery prioritizes honest, testable, local-first tooling over demo theater. Unverified areas are explicitly labeled. No auto-publish and no system shutdown were performed.
+- Phase 8A report: docs/PHASE_8A_DEVELOPMENT_REPORT.md (**PASS WITH LIMITATIONS**).
+- Phase 8B runbook: docs/PHASE_8B_VM_RUNBOOK.md (NOT EXECUTED).
+- Backend hardening: Dausos artifact detection now marks Linux ELF binaries as not runnable on Windows host; readiness/lifecycle fields added; redaction/runnable tests added. Tests: **23 passed**.
+- Frontend: Dausos page shows readiness/lifecycle/tunnel/probe evidence; no fake connect action. Build: PASS.
+- Still not verified: real client-server connection, real tunnel, real PQ handshake/session.

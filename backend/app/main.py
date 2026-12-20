@@ -13,8 +13,18 @@ from app.api.traffic import router as traffic_router
 from app.api.benchmarks import router as benchmarks_router
 from app.api.security import router as security_router
 from app.api.reports import router as reports_router
+from app.api.vpn import router as vpn_router
+from app.api.assessment import router as assessment_router
+from app.api.dausos import router as dausos_router
+from app.api.events import router as events_router
+from app.api.diagnostics import router as diagnostics_router
+from app.services.events import init_events_db
 
-app = FastAPI(title=settings.app_name, version="0.2.0", description="Independent Dausos research/observatory platform (not an official Surfshark product).")
+app = FastAPI(
+    title="QuantumGuard",
+    version="0.3.0",
+    description="QuantumGuard: independent VPN security analysis and post-quantum tunnel management platform. Not affiliated with Surfshark.",
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -27,6 +37,10 @@ app.add_middleware(
 @app.on_event("startup")
 def _startup():
     init_db()
+    try:
+        init_events_db()
+    except Exception:
+        pass
 
 app.include_router(overview_router, prefix="/api")
 app.include_router(protocol_router, prefix="/api")
@@ -36,6 +50,11 @@ app.include_router(traffic_router, prefix="/api")
 app.include_router(benchmarks_router, prefix="/api")
 app.include_router(security_router, prefix="/api")
 app.include_router(reports_router, prefix="/api")
+app.include_router(vpn_router, prefix="/api")
+app.include_router(assessment_router, prefix="/api")
+app.include_router(dausos_router, prefix="/api")
+app.include_router(events_router, prefix="/api")
+app.include_router(diagnostics_router, prefix="/api")
 
 # Serve built frontend (single-process launch)
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"

@@ -1,24 +1,24 @@
 import { NavLink, Route, Routes } from 'react-router-dom'
 import Overview from './pages/Overview'
-import ProtocolExplorer from './pages/ProtocolExplorer'
-import TrafficMonitor from './pages/TrafficMonitor'
-import CryptoExplorer from './pages/CryptoExplorer'
-import TunnelMonitor from './pages/TunnelMonitor'
-import BenchmarkLab from './pages/BenchmarkLab'
-import SecurityAssessment from './pages/SecurityAssessment'
+import VpnConnections from './pages/VpnConnections'
+import SecurityAnalysis from './pages/SecurityAnalysis'
+import DausosTunnel from './pages/DausosTunnel'
+import NetworkDiagnostics from './pages/NetworkDiagnostics'
+import SecurityEvents from './pages/SecurityEvents'
 import Reports from './pages/Reports'
 import Settings from './pages/Settings'
+import About from './pages/About'
 
 const nav = [
   { to: '/', label: 'Overview', n: '00' },
-  { to: '/protocol', label: 'Protocol Explorer', n: '01' },
-  { to: '/traffic', label: 'Traffic Monitor', n: '02' },
-  { to: '/crypto', label: 'Cryptography', n: '03' },
-  { to: '/tunnel', label: 'Tunnel Monitor', n: '04' },
-  { to: '/benchmarks', label: 'Benchmark Lab', n: '05' },
-  { to: '/security', label: 'Security Assessment', n: '06' },
-  { to: '/reports', label: 'Reports', n: '07' },
-  { to: '/settings', label: 'Settings', n: '08' },
+  { to: '/vpn', label: 'VPN Connections', n: '01' },
+  { to: '/analysis', label: 'Security Analysis', n: '02' },
+  { to: '/dausos', label: 'Dausos Tunnel', n: '03' },
+  { to: '/network', label: 'Network Diagnostics', n: '04' },
+  { to: '/events', label: 'Security Events', n: '05' },
+  { to: '/reports', label: 'Reports', n: '06' },
+  { to: '/settings', label: 'Settings', n: '07' },
+  { to: '/about', label: 'About / Docs', n: '08' },
 ]
 
 export default function App() {
@@ -27,16 +27,15 @@ export default function App() {
       <header className="sticky top-0 z-50 bg-[rgba(17,20,18,0.94)] backdrop-blur border-b border-line">
         <div className="max-w-[1600px] mx-auto px-6 min-h-[78px] flex items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-[38px] h-[38px] border border-greenmuted text-green grid place-items-center font-mono text-[12px] tracking-[0.08em]">DO</div>
+            <div className="w-[38px] h-[38px] border border-greenmuted text-green grid place-items-center font-mono text-[12px] tracking-[0.08em]">QG</div>
             <div className="leading-[1.2]">
-              <div className="font-body text-[15px] font-semibold tracking-[0.01em] text-paper">Dausos Observatory</div>
-              <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-dim mt-1">Research Log / 2026</div>
+              <div className="font-body text-[15px] font-semibold tracking-[0.01em] text-paper">QuantumGuard</div>
+              <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-dim mt-1">VPN Security & Post-Quantum Analysis</div>
             </div>
           </div>
           <div className="hidden md:flex items-center gap-6 font-mono text-[11px] tracking-[0.08em] uppercase">
-            <span className="text-muted"><span className="text-dim mr-2">Mode</span><span className="text-amber">Demo Default</span></span>
-            <span className="pl-6 border-l border-line text-muted"><span className="text-dim mr-2">Tunnel</span><span className="text-red">Disconnected</span></span>
-            <span className="pl-6 border-l border-line text-greenmuted">Independent / Not Official Surfshark</span>
+            <span className="text-muted"><span className="text-dim mr-2">Mode</span><span className="text-amber">Local / Read-only</span></span>
+            <span className="pl-6 border-l border-line text-greenmuted">Independent / Not affiliated with Surfshark</span>
           </div>
         </div>
       </header>
@@ -58,25 +57,25 @@ export default function App() {
           </nav>
           <div className="px-4 py-4 border-t border-line text-[13px] text-muted leading-relaxed">
             <p className="label mb-2">Field note</p>
-            <p>Inspect, understand, benchmark, and assess Dausos in authorized environments. No fake live data.</p>
+            <p>Evidence-based VPN security analysis. Never claims verification without evidence. No credentials collected.</p>
           </div>
         </aside>
 
         <main className="min-w-0">
           <Routes>
             <Route path="/" element={<Overview />} />
-            <Route path="/protocol" element={<ProtocolExplorer />} />
-            <Route path="/traffic" element={<TrafficMonitor />} />
-            <Route path="/crypto" element={<CryptoExplorer />} />
-            <Route path="/tunnel" element={<TunnelMonitor />} />
-            <Route path="/benchmarks" element={<BenchmarkLab />} />
-            <Route path="/security" element={<SecurityAssessment />} />
+            <Route path="/vpn" element={<VpnConnections />} />
+            <Route path="/analysis" element={<SecurityAnalysis />} />
+            <Route path="/dausos" element={<DausosTunnel />} />
+            <Route path="/network" element={<NetworkDiagnostics />} />
+            <Route path="/events" element={<SecurityEvents />} />
             <Route path="/reports" element={<Reports />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/about" element={<About />} />
           </Routes>
           <footer className="mt-16 pt-6 border-t border-line flex flex-wrap justify-between gap-4 font-mono text-[11px] tracking-[0.06em] text-dim uppercase">
-            <span>Dausos Observatory © 2026</span>
-            <span>Independent research tool / Dausos is a trademark of Surfshark Holding B.V.</span>
+            <span>QuantumGuard / 2026 / Independent community project</span>
+            <span>Dausos is a trademark of Surfshark Holding B.V. / No affiliation or endorsement</span>
           </footer>
         </main>
       </div>
