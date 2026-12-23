@@ -5,7 +5,7 @@ Describe what this PR changes and why.
 ## Affected projects
 - [ ] Protocol Explorer
 - [ ] CertGuard
-- [ ] Dausos Doctor
+- [ ] Protocol Doctor
 - [ ] Benchmark Lab
 - [ ] PacketScope
 - [ ] SDK Starter

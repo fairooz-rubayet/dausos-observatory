@@ -2,7 +2,7 @@
 
 ## Scope
 
-DAUSOS ECOSYSTEM is an independent, community-maintained set of developer/educational tools related to the Dausos VPN protocol. It is **not** an official Surfshark product and has **not** undergone an independent third-party security audit.
+QUANTUMGUARD ECOSYSTEM is an independent, community-maintained set of developer/educational tools related to the Dausos VPN protocol. It is **not** an official Surfshark product and has **not** undergone an independent third-party security audit.
 
 ## Supported components
 
@@ -10,7 +10,7 @@ DAUSOS ECOSYSTEM is an independent, community-maintained set of developer/educat
 |---|---|---|
 | Protocol Explorer | `projects/protocol-explorer/` | Static frontend; no backend secrets; no telemetry. |
 | CertGuard | `projects/certguard/` | Local file parsing only; no network transmission; no private key handling. |
-| Dausos Doctor | `projects/dausos-doctor/` | Read-only diagnostics by default; redacts sensitive env vars. |
+| Protocol Doctor | `projects/protocol-doctor/` | Read-only diagnostics by default; redacts sensitive env vars. |
 | Benchmark Lab | `projects/benchmark-lab/` | Runs only user-requested local/network measurements; no shell injection. |
 | PacketScope | `projects/packetscope/` | Reads local captures; no decryption; redaction supported. |
 | SDK Starter | `projects/sdk-starter/` | Example code only; mock adapter by default. |

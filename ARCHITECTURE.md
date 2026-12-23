@@ -2,7 +2,7 @@
 
 ## Overview
 
-DAUSOS ECOSYSTEM is a monorepo containing 10 independent-but-consistent projects around the Dausos VPN protocol. Projects are separated by directory and toolchain; they share conventions (docs, security posture, CI, naming) but do not have hidden runtime coupling.
+QUANTUMGUARD ECOSYSTEM is a monorepo containing 10 independent-but-consistent projects around the Dausos VPN protocol. Projects are separated by directory and toolchain; they share conventions (docs, security posture, CI, naming) but do not have hidden runtime coupling.
 
 ## Design principles
 
@@ -19,7 +19,7 @@ backend/ + frontend/          Project 9: Observatory (existing MVP)
 projects/
   protocol-explorer/          Project 1: React+TS spec explorer
   certguard/                  Project 2: Python X.509 CLI
-  dausos-doctor/              Project 3: Rust diagnostic CLI
+  protocol-doctor/              Project 3: Rust diagnostic CLI
   benchmark-lab/              Project 4: Python benchmark runner
   packetscope/                Project 5: Python PCAP/flow inspector
   sdk-starter/                Project 6: TS typed SDK examples/mock adapter
@@ -36,7 +36,7 @@ docs/                         Research and architecture notes
 |---|---|---|---|---|
 | Protocol Explorer | Static spec data | UI | None | No |
 | CertGuard | Cert files (PEM/DER) | Text/JSON reports | None | No |
-| Dausos Doctor | Local env/config paths | Text/JSON diagnostics | None (local checks) | No |
+| Protocol Doctor | Local env/config paths | Text/JSON diagnostics | None (local checks) | No |
 | Benchmark Lab | User-selected host/command | JSON/CSV results | Only when user runs benchmark | No |
 | PacketScope | PCAP files | JSON/text summaries | None | No |
 | SDK Starter | Developer code | Examples/tests | Mock only by default | No |

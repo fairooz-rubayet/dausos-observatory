@@ -1,11 +1,11 @@
 ---
 name: Bug report
-about: Report a bug in a DAUSOS ECOSYSTEM project
+about: Report a bug in a QUANTUMGUARD ECOSYSTEM project
 labels: bug
 ---
 
 ## Project
-Which project? (Protocol Explorer / CertGuard / Dausos Doctor / Benchmark Lab / PacketScope / SDK Starter / SupplyChain Watch / Network Sandbox / Observatory / Trust Ledger)
+Which project? (Protocol Explorer / CertGuard / Protocol Doctor / Benchmark Lab / PacketScope / SDK Starter / SupplyChain Watch / Network Sandbox / Observatory / Trust Ledger)
 
 ## Description
 What happened?

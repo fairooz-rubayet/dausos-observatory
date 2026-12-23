@@ -114,11 +114,11 @@ jobs:
         with:
           components: rustfmt, clippy
       - name: Fmt
-        working-directory: projects/dausos-doctor
+        working-directory: projects/protocol-doctor
         run: cargo fmt --check
       - name: Clippy
-        working-directory: projects/dausos-doctor
+        working-directory: projects/protocol-doctor
         run: cargo clippy -- -D warnings
       - name: Test
-        working-directory: projects/dausos-doctor
+        working-directory: projects/protocol-doctor
         run: cargo test

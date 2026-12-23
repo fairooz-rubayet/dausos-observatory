@@ -1,4 +1,4 @@
-# Contributing to DAUSOS ECOSYSTEM
+# Contributing to QUANTUMGUARD ECOSYSTEM
 
 Thank you for contributing. This repository is an independent, community-maintained ecosystem of tools for learning about and working around the open-source Dausos VPN protocol by Surfshark.
 
@@ -50,9 +50,9 @@ pytest
 ruff check .
 ```
 
-### Dausos Doctor
+### Protocol Doctor
 ```bash
-cd projects/dausos-doctor
+cd projects/protocol-doctor
 cargo fmt --check
 cargo clippy, -D warnings
 cargo test

@@ -28,8 +28,8 @@ QuantumGuard is an independent, open-source VPN security analysis and post-quant
 - `frontend/` — QuantumGuard dashboard (Vite + React + TypeScript)
 - `backend/` — local FastAPI API (read-only diagnostics, assessment, events, reports)
 - `projects/certguard/` — X.509 certificate inspection (reusable)
-- `projects/dausos-doctor/` — Rust diagnostic CLI
-- `projects/*` — other Dausos ecosystem tools (protocol explorer, benchmark lab, etc.)
+- `projects/protocol-doctor/` — Rust diagnostic CLI
+- `projects/*` — other QUANTUMGUARD ECOSYSTEM tools (protocol explorer, benchmark lab, etc.)
 - `docs/` — audit, Dausos source review, research notes
 
 See: [ARCHITECTURE.md](ARCHITECTURE.md), [THREAT_MODEL.md](THREAT_MODEL.md), [docs/REPOSITORY_AUDIT.md](docs/REPOSITORY_AUDIT.md), [docs/DAUSOS_SOURCE_REVIEW.md](docs/DAUSOS_SOURCE_REVIEW.md), [FINAL_REPORT.md](FINAL_REPORT.md).
