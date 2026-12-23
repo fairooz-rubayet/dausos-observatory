@@ -1,10 +1,10 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 from app.services.security_assessment import assess_post_quantum, assess_connection
-from app.services.dausos_integration import validate_config_text, detect_dausos
+from app.services.pq_tunnel_integration import validate_config_text, detect_dausos
 from app.services.vpn_detection import detect_vpn
 from app.services.server_config import validate_server_config_text, validate_auth_file_text
-from app.services.dausos_integration import _redact_text, _is_runnable_on_this_os
+from app.services.pq_tunnel_integration import _redact_text, _is_runnable_on_this_os
 
 
 def test_assess_no_vpn():

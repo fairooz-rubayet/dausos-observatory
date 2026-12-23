@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from app.services.dausos_integration import _redact_text, _safe_run, find_dausos_binaries
+from app.services.pq_tunnel_integration import _redact_text, _safe_run, find_dausos_binaries
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 STATE_PATH = DATA_DIR / "tunnel_state.json"

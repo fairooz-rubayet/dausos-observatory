@@ -2,23 +2,25 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import Overview from './pages/Overview'
 import VpnConnections from './pages/VpnConnections'
 import SecurityAnalysis from './pages/SecurityAnalysis'
-import DausosTunnel from './pages/DausosTunnel'
+import PQTunnel from './pages/PQTunnel'
 import NetworkDiagnostics from './pages/NetworkDiagnostics'
 import SecurityEvents from './pages/SecurityEvents'
 import Reports from './pages/Reports'
 import Settings from './pages/Settings'
 import About from './pages/About'
+import Arm64Node from './pages/Arm64Node'
 
 const nav = [
-  { to: '/', label: 'Overview', n: '00' },
+  { to: '/', label: 'Dashboard', n: '00' },
   { to: '/vpn', label: 'VPN Connections', n: '01' },
   { to: '/analysis', label: 'Security Analysis', n: '02' },
-  { to: '/dausos', label: 'Dausos Tunnel', n: '03' },
+  { to: '/pq-tunnel', label: 'PQ Tunnel', n: '03' },
   { to: '/network', label: 'Network Diagnostics', n: '04' },
   { to: '/events', label: 'Security Events', n: '05' },
   { to: '/reports', label: 'Reports', n: '06' },
-  { to: '/settings', label: 'Settings', n: '07' },
-  { to: '/about', label: 'About / Docs', n: '08' },
+  { to: '/arm64', label: 'ARM64 Node', n: '07' },
+  { to: '/settings', label: 'Settings', n: '08' },
+  { to: '/about', label: 'About / Docs', n: '09' },
 ]
 
 export default function App() {
@@ -66,10 +68,11 @@ export default function App() {
             <Route path="/" element={<Overview />} />
             <Route path="/vpn" element={<VpnConnections />} />
             <Route path="/analysis" element={<SecurityAnalysis />} />
-            <Route path="/dausos" element={<DausosTunnel />} />
+            <Route path="/pq-tunnel" element={<PQTunnel />} />
             <Route path="/network" element={<NetworkDiagnostics />} />
             <Route path="/events" element={<SecurityEvents />} />
             <Route path="/reports" element={<Reports />} />
+            <Route path="/arm64" element={<Arm64Node />} />
             <Route path="/settings" element={<Settings />} />
             <Route path="/about" element={<About />} />
           </Routes>

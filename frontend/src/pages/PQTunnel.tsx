@@ -1,8 +1,8 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
 type AnyObj = Record<string, any>
 
-export default function DausosTunnel() {
+export default function PQTunnel() {
   const [data, setData] = useState<AnyObj | null>(null)
   const [tunnel, setTunnel] = useState<AnyObj | null>(null)
   const [loading, setLoading] = useState(false)
@@ -23,7 +23,7 @@ export default function DausosTunnel() {
   async function load() {
     setLoading(true)
     try {
-      const [r, t] = await Promise.all([fetch('/api/dausos/status'), fetch('/api/dausos/tunnel/status')])
+      const [r, t] = await Promise.all([fetch('/api/pq-tunnel/status'), fetch('/api/pq-tunnel/tunnel/status')])
       setData(await r.json()); setTunnel(await t.json()); setError('')
     } catch { setError('Backend not reachable.') }
     finally { setLoading(false) }
@@ -33,47 +33,60 @@ export default function DausosTunnel() {
   async function validateConfig() {
     setValidation(null)
     try {
-      const r = await fetch('/api/dausos/validate-config', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: configText, filename: 'config.json' }) })
+      const r = await fetch('/api/pq-tunnel/validate-config', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: configText, filename: 'config.json' }) })
       setValidation(await r.json())
     } catch { setValidation({ ok:false, errors:['Backend not reachable'] }) }
   }
   async function validateServerConfig() {
     setServerValidation(null)
     try {
-      const r = await fetch('/api/dausos/validate-server-config', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: serverConfigText, filename: 'server-options.json' }) })
+      const r = await fetch('/api/pq-tunnel/validate-server-config', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ content: serverConfigText, filename: 'server-options.json' }) })
       setServerValidation(await r.json())
     } catch { setServerValidation({ ok:false, errors:['Backend not reachable'] }) }
   }
   async function startServer() {
     setActionMsg('Starting server...')
-    try { const r = await fetch('/api/dausos/server/start', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ options_path: serverOptionsPath, auth_path: serverAuthPath, confirm: confirmServer, confirm_token: 'AUTHORIZE_VM_SERVER_START' }) }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
+    try { const r = await fetch('/api/pq-tunnel/server/start', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ options_path: serverOptionsPath, auth_path: serverAuthPath, confirm: confirmServer, confirm_token: 'AUTHORIZE_VM_SERVER_START' }) }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
   }
   async function stopServer() {
     setActionMsg('Stopping server...')
-    try { const r = await fetch('/api/dausos/server/stop', { method:'POST' }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
+    try { const r = await fetch('/api/pq-tunnel/server/stop', { method:'POST' }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
   }
   async function connectClient() {
     setActionMsg('Connecting client...')
-    try { const r = await fetch('/api/dausos/client/connect', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ options_path: clientOptionsPath, auth_path: clientAuthPath, confirm: confirmClient, confirm_token: 'AUTHORIZE_VM_CLIENT_CONNECT_TEST', risk_ack: riskAck ? 'I_UNDERSTAND_ROUTE_DNS_FIREWALL_CHANGE' : '' }) }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
+    try { const r = await fetch('/api/pq-tunnel/client/connect', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ options_path: clientOptionsPath, auth_path: clientAuthPath, confirm: confirmClient, confirm_token: 'AUTHORIZE_VM_CLIENT_CONNECT_TEST', risk_ack: riskAck ? 'I_UNDERSTAND_ROUTE_DNS_FIREWALL_CHANGE' : '' }) }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
   }
   async function disconnectClient() {
     setActionMsg('Disconnecting...')
-    try { const r = await fetch('/api/dausos/client/disconnect', { method:'POST' }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
+    try { const r = await fetch('/api/pq-tunnel/client/disconnect', { method:'POST' }); const j = await r.json(); setActionMsg(j.message || JSON.stringify(j)); await load() } catch { setActionMsg('Backend not reachable.') }
   }
 
   const installed = !!data?.binary_installed
   const runnable = !!data?.binary_runnable_on_host
   const readiness = data?.readiness || 'UNKNOWN'
-  const tunState = tunnel?.client?.pid_alive ? 'CONNECTED (process alive)' : (tunnel?.client?.status || 'DISCONNECTED')
+  const tunState = (() => {
+    if (!installed && !runnable) return 'NOT CONFIGURED'
+    if (tunnel?.client?.pid_alive) return 'CONNECTED (process alive - not traffic-verified)'
+    const s = String(tunnel?.client?.status || '').toUpperCase()
+    if (s === 'RUNNING') return 'CONNECTING'
+    if (s === 'FAILED' || s === 'ERROR') return 'FAILED'
+    if (s === 'STOPPED') return 'DISCONNECTED'
+    if (installed || runnable) return 'READY'
+    return 'DISCONNECTED'
+  })()
   const pq = data?.pq_negotiation || { status: 'UNKNOWN', algorithm: 'UNKNOWN', evidence: 'No evidence.' }
   const evidence = data?.evidence || {}
 
   return (
     <div className="space-y-8">
       <section>
-        <p className="eyebrow mb-5"><span className="eyebrow-text">03 / Dausos Tunnel</span></p>
+        <p className="eyebrow mb-5"><span className="eyebrow-text">03 / PQ Tunnel</span></p>
         <h1 className="font-serif text-[clamp(36px,5vw,72px)] leading-[0.95] tracking-[-0.03em] text-paper mb-4">Post-quantum tunnel<br /><span className="italic text-[#B9C7A8]">(official Dausos).</span></h1>
-        <p className="max-w-[760px] text-[17px] leading-[1.8] text-[#D6D4C9]">QuantumGuard adds a separate Dausos encrypted tunnel over your existing VPN transport. It uses official Dausos binaries and never fakes connection or cryptographic proof. Client connect changes routes/DNS/firewall inside the Linux VM and requires explicit confirmation.</p>
+        <p className="max-w-[760px] text-[17px] leading-[1.8] text-[#D6D4C9]">QuantumGuard can add a separate Dausos encrypted tunnel over an existing VPN transport. This page is for controlled/local integration. It never fakes connection or cryptographic proof.</p>
+        <div className="mt-4 border border-amber/40 bg-[#1b1914] px-4 py-3 text-[13px] text-[#E7D8B2] max-w-[900px]">
+          <span className="font-mono text-[11px] text-amber mr-2">IMPORTANT</span>
+          The ARM64 isolated E2E test (ARM64 Node page) proves Dausos works in an isolated namespace. It is <b>not</b> the same as a production VPN overlay. This page will show <b>Connected</b> only for a real Dausos session with verified traffic evidence. Host-level connect is not auto-run and may change routes/DNS/firewall inside the target VM only when explicitly authorized.
+        </div>
       </section>
       <div className="flex gap-3 items-center flex-wrap">
         <button onClick={load} disabled={loading} className="px-4 py-2 border border-greenmuted text-green font-mono text-[12px] tracking-[0.08em] uppercase hover:bg-elev2 disabled:opacity-50">{loading ? 'Checking...' : 'Refresh status'}</button>

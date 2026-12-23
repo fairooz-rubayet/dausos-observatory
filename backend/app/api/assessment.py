@@ -1,6 +1,6 @@
-﻿from fastapi import APIRouter
+from fastapi import APIRouter
 from app.services.vpn_detection import detect_vpn
-from app.services.dausos_integration import detect_dausos
+from app.services.pq_tunnel_integration import detect_dausos
 from app.services.security_assessment import assess_post_quantum, assess_connection
 from app.services.events import record_event
 
@@ -24,7 +24,7 @@ def security_assessment():
     return {
         "vpn": conn,
         "post_quantum": pq,
-        "dausos_local": {
+        "pq_tunnel_local": {
             "client_installed": dausos.get("client_installed"),
             "binaries_found": len(dausos.get("binaries", [])),
             "session_status": dausos.get("session_status"),
