@@ -1,4 +1,4 @@
-# Dausos Observatory (DAUSOS ECOSYSTEM)
+# QuantumGuard Observatory (QUANTUMGUARD ECOSYSTEM)
 
 Local-first monitoring/research dashboard for Dausos protocol study.
 

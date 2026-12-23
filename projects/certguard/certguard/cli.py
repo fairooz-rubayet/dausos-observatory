@@ -18,7 +18,7 @@ def _emit(data: dict[str, Any], as_json: bool) -> None:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="certguard",
-        description="CertGuard: X.509 certificate inspection and verification toolkit (DAUSOS ECOSYSTEM).",
+        description="CertGuard: X.509 certificate inspection and verification toolkit (QUANTUMGUARD ECOSYSTEM).",
     )
     sub = p.add_subparsers(dest="command", required=True)
 

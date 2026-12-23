@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document describes the threat model for the **DAUSOS ECOSYSTEM** tools (this repository). It is **not** the Dausos protocol threat model. For the protocol's threat model, see the upstream document: https://github.com/surfshark/dausos/blob/main/THREAT-MODEL.md.
+This document describes the threat model for the **QUANTUMGUARD ECOSYSTEM** tools (this repository). It is **not** the Dausos protocol threat model. For the protocol's threat model, see the upstream document: https://github.com/surfshark/dausos/blob/main/THREAT-MODEL.md.
 
 ## Assets
 

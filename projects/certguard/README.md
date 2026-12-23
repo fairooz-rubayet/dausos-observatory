@@ -1,4 +1,4 @@
-# CertGuard (DAUSOS ECOSYSTEM)
+# CertGuard (QUANTUMGUARD ECOSYSTEM)
 
 CertGuard is a local X.509 certificate inspection and verification CLI.
 

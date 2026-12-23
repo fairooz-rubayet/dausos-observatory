@@ -8,7 +8,7 @@ from .core import run_command_benchmark, save_csv, save_json
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="benchmark-lab", description="Reproducible local command benchmark runner (DAUSOS ECOSYSTEM).")
+    p = argparse.ArgumentParser(prog="benchmark-lab", description="Reproducible local command benchmark runner (QUANTUMGUARD ECOSYSTEM).")
     p.add_argument("--name", default="benchmark", help="Benchmark name")
     p.add_argument("--runs", type=int, default=3, help="Number of runs (1-100)")
     p.add_argument("--timeout", type=int, default=30, help="Timeout seconds per run")

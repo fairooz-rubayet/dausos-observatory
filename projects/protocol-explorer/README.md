@@ -1,4 +1,4 @@
-# Protocol Explorer (DAUSOS ECOSYSTEM)
+# Protocol Explorer (QUANTUMGUARD ECOSYSTEM)
 
 Interactive, spec-sourced web reference for the Dausos VPN protocol.
 

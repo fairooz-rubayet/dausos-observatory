@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Typed Dausos integration starter examples (DAUSOS ECOSYSTEM).",
+  "description": "Typed Dausos integration starter examples (QUANTUMGUARD ECOSYSTEM).",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",

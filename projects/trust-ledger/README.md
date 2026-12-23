@@ -1,4 +1,4 @@
-# Trust Ledger (DAUSOS ECOSYSTEM)
+# Trust Ledger (QUANTUMGUARD ECOSYSTEM)
 
 Local ledger for release, advisory, and audit-reference records with hash verification.
 

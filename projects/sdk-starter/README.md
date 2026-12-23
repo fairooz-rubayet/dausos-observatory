@@ -1,4 +1,4 @@
-# SDK Starter (DAUSOS ECOSYSTEM)
+# SDK Starter (QUANTUMGUARD ECOSYSTEM)
 
 Typed TypeScript starter showing an integration boundary for Dausos-style session lifecycle.
 

@@ -1,4 +1,4 @@
-# Benchmark Lab (DAUSOS ECOSYSTEM)
+# Benchmark Lab (QUANTUMGUARD ECOSYSTEM)
 
 Reproducible local command benchmark runner with environment metadata and JSON/CSV export.
 

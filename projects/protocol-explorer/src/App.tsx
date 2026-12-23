@@ -300,12 +300,12 @@ export default function App() {
         {/* 06 IMPLEMENTATION */}
         <section className="section" id="implementation">
           <div className="wrap">
-            <Head n="06" label="Implementation" title="Where this site" em="sits in the ecosystem." lead="This observatory is Project 1 of the DAUSOS ECOSYSTEM monorepo. The other projects are independent tools around the same protocol, each is honest about what it does and does not do." />
+            <Head n="06" label="Implementation" title="Where this site" em="sits in the ecosystem." lead="This observatory is Project 1 of the QUANTUMGUARD ECOSYSTEM monorepo. The other projects are independent tools around the same protocol, each is honest about what it does and does not do." />
             <div className="impl-rows">
               {[
                 ['01', 'Protocol Explorer (this site)', 'React + TypeScript observatory and browser workbench, deployed to GitHub Pages.'],
                 ['02', 'CertGuard', 'Python X.509 inspection CLI: fingerprinting, pin and chain verification against a supplied bundle.'],
-                ['03', 'Dausos Doctor', 'Rust read-only diagnostics CLI with JSON output and config validation.'],
+                ['03', 'Protocol Doctor', 'Rust read-only diagnostics CLI with JSON output and config validation.'],
                 ['04-08 · 10', 'Benchmark Lab · PacketScope · SDK Starter · SupplyChain Watch · Network Sandbox · Trust Ledger', 'Local, offline-first utilities: reproducible benchmarks, PCAP metadata summaries, typed integration examples, manifest inventories, network-condition scenarios, and a hash-verified release ledger.'],
                 ['09', 'Observatory', 'FastAPI + React local dashboard preserved in the repo root (backend/ + frontend/).'],
               ].map(([n, t, d]) => (
@@ -328,7 +328,7 @@ export default function App() {
                 ['surfshark/dausos', 'Upstream specification & governance repository (CC-BY-4.0).', SPEC_META.repo],
                 ['Upstream implementations', 'dausos-crypto · dausos-core · dausos-client · dausos-cli · dausos-server (Apache-2.0). Real connections belong to these, not to this site.', 'https://github.com/surfshark/dausos-crypto'],
                 ['Patent notice', 'Netflow UAB (Surfshark) patent notice for independent implementations, read before building on the spec without official code.', 'https://github.com/surfshark/dausos/blob/main/PATENTS.md'],
-                ['This repository', 'DAUSOS ECOSYSTEM monorepo: source, tests (including the workbench crypto vectors), CI, and deployment workflow.', 'https://github.com/fairooz-rubayet/dausos-observatory'],
+                ['This repository', 'QUANTUMGUARD ECOSYSTEM monorepo: source, tests (including the workbench crypto vectors), CI, and deployment workflow.', 'https://github.com/fairooz-rubayet/quantumguard-observatory'],
               ].map(([t, d, href]) => (
                 <a className="ref-row" key={t} href={href} target="_blank" rel="noreferrer">
                   <span className="ref-main"><span className="ref-title">{t}</span><span className="ref-desc">{d}</span></span>

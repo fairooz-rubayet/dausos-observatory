@@ -1,4 +1,4 @@
-# SupplyChain Watch (DAUSOS ECOSYSTEM)
+# SupplyChain Watch (QUANTUMGUARD ECOSYSTEM)
 
 Local dependency/manifest inventory and provenance reporter.
 

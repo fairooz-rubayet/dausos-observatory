@@ -10,7 +10,7 @@ from app.core.config import settings
 router = APIRouter()
 
 class ReportRequest(BaseModel):
-    title: str = "Dausos Observatory Report"
+    title: str = "QuantumGuard Observatory Report"
     mode: str = "demo"
     overview: Dict[str, Any] = {}
     protocol: Dict[str, Any] = {}
@@ -49,7 +49,7 @@ def export_report(req: ReportRequest):
 def _write_simple_pdf(path: Path, payload: dict):
     # Very small single-page PDF with escaped text.
     lines = [
-        "DAUSOS OBSERVATORY - Research Report",
+        "QuantumGuard Observatory - Research Report",
         f"Title: {payload.get('title')}",
         f"Mode: {payload.get('mode')}  Generated(UTC): {payload.get('generated_at_utc')}",
         "Independent research report. Not an official Surfshark product.",

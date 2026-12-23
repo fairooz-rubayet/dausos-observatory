@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dausos-network-sandbox"
 version = "0.1.0"
-description = "Declarative local network-condition simulation scenarios (DAUSOS ECOSYSTEM)."
+description = "Declarative local network-condition simulation scenarios (QUANTUMGUARD ECOSYSTEM)."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }

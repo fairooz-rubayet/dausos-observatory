@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dausos-packetscope"
 version = "0.1.0"
-description = "Safe PCAP metadata/flow summary tool for the DAUSOS ECOSYSTEM."
+description = "Safe PCAP metadata/flow summary tool for the QUANTUMGUARD ECOSYSTEM."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }

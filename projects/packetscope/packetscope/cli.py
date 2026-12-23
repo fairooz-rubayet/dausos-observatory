@@ -8,7 +8,7 @@ from .core import PacketScopeError, parse_pcap, to_json
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(prog="packetscope", description="Safe PCAP metadata/flow summary (DAUSOS ECOSYSTEM).")
+    p = argparse.ArgumentParser(prog="packetscope", description="Safe PCAP metadata/flow summary (QUANTUMGUARD ECOSYSTEM).")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("summary", help="Summarize a pcap/pcapng file (metadata only).")
     s.add_argument("capture", help="Path to .pcap/.pcapng file")

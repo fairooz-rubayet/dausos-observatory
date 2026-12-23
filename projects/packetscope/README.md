@@ -1,4 +1,4 @@
-# PacketScope (DAUSOS ECOSYSTEM)
+# PacketScope (QUANTUMGUARD ECOSYSTEM)
 
 Safe PCAP metadata/flow summary tool.
 

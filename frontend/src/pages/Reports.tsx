@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 export default function Reports() {
-  const [title, setTitle] = useState('Dausos Observatory Research Report')
+  const [title, setTitle] = useState('QuantumGuard Observatory Research Report')
   const [notes, setNotes] = useState('')
   const [result, setResult] = useState<any>(null)
   const [loading, setLoading] = useState(false)

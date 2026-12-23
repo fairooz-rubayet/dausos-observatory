@@ -1,4 +1,4 @@
-# Network Sandbox (DAUSOS ECOSYSTEM)
+# Network Sandbox (QUANTUMGUARD ECOSYSTEM)
 
 Declarative local network-condition simulation (no privileged system changes).
 
